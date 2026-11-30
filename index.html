@@ -131,9 +131,20 @@ header {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--gold);
   font-size: 23px;
   font-weight: 900;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 215, 0, .6);
 }
 
 .nav-links {
@@ -754,7 +765,11 @@ footer a {
 <!-- HEADER -->
 
 <header>
-  <a href="#home" class="logo">Nexusweb</a>
+
+<a href="#home" class="logo">
+  <img src="nexus-coin-logo.jpg" alt="Nexusweb Logo">
+  <span>Nexusweb</span>
+</a>
 
   <button type="button" class="menu-toggle" id="menu-toggle"
     aria-label="Toggle navigation" aria-expanded="false">
@@ -808,7 +823,7 @@ footer a {
 
     <div class="contract-address-row">
 
-      <code id="myCA">Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw</code>
+      <code id="myCA">Dropping Friday</code>
 
     </div>
 
