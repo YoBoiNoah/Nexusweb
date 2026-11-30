@@ -790,7 +790,7 @@ footer a {
 
     <div class="contract-header">
 
-   <img src="nexus-coin-logo.jpeg"
+  <img src="nexus-coin-logo.jpg"
      alt="Nexusweb Coin Logo"
      class="contract-logo">
 
@@ -1182,6 +1182,8 @@ footer a {
     <a href="#services" class="btn">Explore Packages</a>
     <a href="#contact" class="btn btn-outline">Get Started</a>
   </div>
+
+</section>
 
 <!-- TRUSTED -->
 
@@ -1760,7 +1762,7 @@ document.addEventListener("DOMContentLoaded", function() {
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
-  navLinks.querySelectorAll("a").forEach(function(link) {
+   navLinks.querySelectorAll("a").forEach(function(link) {
     link.addEventListener("click", function() {
       navLinks.classList.remove("active");
       menuToggle.setAttribute("aria-expanded", "false");
@@ -1768,45 +1770,9 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
   /* =================================
-     COPY CONTRACT ADDRESS
-  ================================= */
-
-  const copyButton = document.getElementById("copyCAButton");
-  const addressField = document.getElementById("myCA");
-  const copyStatus = document.getElementById("caStatus");
-
-  copyButton.addEventListener("click", async function() {
-
-    const address = addressField.value.trim();
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(address);
-      } else {
-        addressField.focus();
-        addressField.select();
-        addressField.setSelectionRange(0, address.length);
-
-        const copied = document.execCommand("copy");
-
-        if (!copied) throw new Error("Copy failed");
-      }
-
-      copyStatus.textContent = "✓ ADDRESS COPIED SUCCESSFULLY!";
-      track("contract_address_copy");
-
-    } catch (error) {
-      addressField.focus();
-      addressField.select();
-      copyStatus.textContent =
-        "Select the highlighted address and copy it manually.";
-    }
-
-  });
-
-  /* =================================
      FAQ ACCORDION
   ================================= */
+
 
   document.querySelectorAll(".faq-question").forEach(function(button) {
 
