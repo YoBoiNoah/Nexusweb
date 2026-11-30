@@ -1,967 +1,2256 @@
 <!DOCTYPE html>
 <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>HTML pen</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Nexusweb | High-Converting Websites</title>
 
-<!-- SEO META -->
-<meta name="keywords" content="website design, small business website, fast website development, SEO website, booking websites, Nexusweb">
+<meta name="description" content="Nexusweb builds professional, high-converting websites for businesses. Fast delivery, SEO, and six-month support.">
+<meta name="keywords" content="website design, small business website, website development, SEO, booking websites, Nexusweb">
 <meta name="author" content="Nexusweb">
-<meta property="og:title" content="Nexusweb | High-Converting Websites">
-<meta property="og:description" content="Websites built in 24-72 hours with 6-month maintenance policy.">
-<meta property="og:type" content="website">
 
-<!-- SCHEMA -->
+<meta property="og:title" content="Nexusweb | High-Converting Websites">
+<meta property="og:description" content="Professional websites delivered in 24-72 hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexusweb.us">
+
+<meta name="theme-color" content="#0d0d0d">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Nexusweb",
   "url": "https://nexusweb.us",
-  "description": "We build high-converting websites for businesses with a 6-month maintenance guarantee.",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+1-248-408-2328",
-    "contactType": "customer service"
-  }
+  "description": "Professional website design and development for businesses.",
+  "telephone": "+1-248-408-2328"
 }
 </script>
 
-<!-- Google Analytics 4 -->
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-050BR2ENP7"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-050BR2ENP7', { 'send_page_view': false });
+gtag('config', 'G-050BR2ENP7');
 </script>
 
 <style>
-/* ---------------------- */
-/* GLOBAL STYLES */
-/* ---------------------- */
+:root {
+  --gold: #ffd700;
+  --dark: #0d0d0d;
+  --card: #181818;
+  --white: #ffffff;
+  --muted: #cccccc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg,#0d0d0d 0%,#1a1a1a 100%);
-  color: #fff;
-
-  font-size: 14px;
-
-  /* Allow scrolling */
-  overflow-x: hidden; /* only hide horizontal scroll if needed */
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+  color: var(--white);
+  font-size: 15px;
+  overflow-x: hidden;
 }
-main {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto; /* center content horizontally */
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a, select {
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
-}
-h1,h2,h3,h4,h5 {
-  margin: 0;
-  font-weight: 700;
-}
-p {
-  margin: 0 0 6px;
-}
-button, select {
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-img {
-  max-width: 100%;
-  border-radius: 8px;
+  text-decoration: none;
 }
 
-/* ---------------------- */
-/* HEADER & NAV */
-/* ---------------------- */
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 15px;
+}
+
+section {
+  scroll-margin-top: 85px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* HEADER */
+
 header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 15px;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(5px);
+  padding: 14px 5%;
+  background: rgba(0,0,0,.95);
+  border-bottom: 1px solid rgba(255,215,0,.3);
+  backdrop-filter: blur(10px);
 }
-header .logo {
-  font-size: 20px;
-  color: gold;
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
   font-weight: 900;
 }
-.sticky-btn {
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  background: gold;
-  color: #000;
-  padding: 10px 18px;
-  border-radius: 7px;
-  font-weight: 700;
-  font-size: 13px;
-  z-index: 999;
-  box-shadow: 0 5px 12px rgba(0,0,0,0.4);
-}
-.sticky-btn:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
-}
 
-/* ---------------------- */
-/* HERO SECTION */
-/* ---------------------- */
-.hero {
-  background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-  text-align: center;
-  padding: 80px 20px 60px;
-  position: relative;
-  color: #fff;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-  background: rgba(0,0,0,0.6);
-}
-.hero h1, .hero p, .hero .cta-btn {
-  position: relative;
-  z-index: 1;
-}
-.hero h1 {
-  font-size: 32px;
-  margin-bottom: 12px;
-  line-height: 1.1;
-}
-.hero p {
-  font-size: 16px;
-  max-width: 500px;
-  margin: 0 auto 18px;
-}
-.hero .cta-btn {
-  display: inline-block;
-  padding: 12px 22px;
-  background: gold;
-  color: #000;
-  font-weight: 700;
-  font-size: 14px;
-  border-radius: 7px;
-  transition: all 0.25s;
-}
-.hero .cta-btn:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
-}
-
-/* ---------------------- */
-/* SECTION HEADINGS */
-/* ---------------------- */
-.section h2 {
-  text-align: center;
-  font-size: 24px;
-  margin-bottom: 10px;
-  color: gold;
-}
-
-.trusted-section {
+.nav-links {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-pay {
+  background: var(--gold);
+  color: #000 !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--gold);
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #f5c400;
+  box-shadow: 0 5px 15px rgba(255,215,0,.2);
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn-dark {
+  background: #333;
+  color: white;
+}
+
+.btn-dark:hover {
+  background: #444;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
   text-align: center;
-
-  padding-top: 30px;   
-  padding-bottom: 20px;
+  padding: 90px 20px 65px;
+  background:
+    linear-gradient(rgba(0,0,0,.73),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80')
+    center/cover no-repeat;
+  border-radius: 0 0 12px 12px;
 }
 
-.trusted-section h2 {
-  margin-bottom: 12px; 
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 15px;
 }
 
-.trusted-section p {
-  max-width: 520px;
-  line-height: 1.5;
-  font-size: 15px;
-  margin: 0 auto 12px; 
-  color: #f5f5f5;
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero > p {
+  max-width: 620px;
+  margin: 0 auto 25px;
+  color: #eee;
+  font-size: 17px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* CONTRACT ADDRESS */
+
+.contract-box {
+  max-width: 550px;
+  margin: 35px auto 0;
+  padding: 20px;
+  background: rgba(10,10,10,.95);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+
+.contract-box h2 {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.contract-address {
+  width: 100%;
+  min-height: 65px;
+  padding: 12px;
+  resize: none;
+  overflow-wrap: anywhere;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.copy-status {
+  min-height: 22px;
+  color: #55d88a;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 40px 0;
+}
+
+.section h2 {
+  color: var(--gold);
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.section-intro {
+  color: var(--muted);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 25px;
 }
 
 .gold-line {
-  width: 50px;
-  height: 2px;
-  background: gold;
-  margin: 5px auto 12px;
-  border-radius: 2px;
-}
-
-/* ---------------------- */
-/* PANELS / CARDS */
-/* ---------------------- */
-.panel-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
-  gap: 10px;
-  max-width: 1200px;
-  margin: 0 auto 20px;
-}
-.panel.luxury-card {
-  background: rgba(0,0,0,0.6);
-  border: 2px solid gold;
-  border-radius: 10px;
-  padding: 12px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-  transition: all 0.25s ease;
-}
-.panel.luxury-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(255,215,0,0.4);
-  background: rgba(0,0,0,0.7);
-}
-.panel.luxury-card h3 {
-  color: gold;
-  font-size: 1rem;
-  margin-bottom: 6px;
-}
-.panel.luxury-card p {
-  color: #fff;
-  font-size: 0.85rem;
-  line-height: 1.2rem;
-}
-
-/* ---------------------- */
-/* BUTTONS */
-/* ---------------------- */
-.service-btn {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 7px;
-  font-weight: 700;
-  font-size: 13px;
-  text-decoration: none;
-  margin-top: 6px;
-  transition: all 0.25s;
-}
-.service-btn.yellow {
-  background-color: #FFD700;
-  color: #000;
-}
-.service-btn.yellow:hover {
-  opacity: 0.85;
-}
-
-/* ---------------------- */
-/* FAQ / CONTACT / FORM */
-/* ---------------------- */
-.faq {
-  max-width: 700px;
-  margin: 20px auto;
-}
-.faq-item {
-  background: rgba(0,0,0,0.6);
-  padding: 12px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
-}
-.faq-item h3 {
-  font-size: 14px;
-  margin-bottom: 4px;
-  color: gold;
-}
-.faq-item p {
-  color: #fff;
-  font-size: 13px;
-}
-.contact {
-  background: rgba(0,0,0,0.7);
-  padding: 18px;
-  border-radius: 10px;
-  max-width: 480px;
-  margin: 15px auto;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-  transition: all 0.4s ease;
-}
-.contact.highlight {
-  box-shadow: 0 0 25px 5px gold;
-  transform: scale(1.02);
-}
-.contact h2 {
-  text-align: center;
-  color: gold;
-  margin-bottom: 8px;
-  font-size: 18px;
-}
-.contact input, .contact select, .contact textarea {
-  width: 100%;
-  padding: 10px;
-  margin: 4px 0;
+  height: 3px;
+  width: 55px;
+  background: var(--gold);
+  margin: 12px auto 22px;
   border-radius: 5px;
-  border: 1px solid #ccc;
-  font-size: 13px;
-}
-.contact button {
-  background: gold;
-  color: #000;
-  padding: 12px;
-  font-weight: 700;
-  border: none;
-  border-radius: 8px;
-  width: 100%;
-  font-size: 14px;
-  transition: all 0.25s;
-}
-.contact button:hover {
-  background: #f5c242;
 }
 
-/* ---------------------- */
-/* ABOUT / TERMS / GRID BOXES */
-/* ---------------------- */
-.about, .terms {
-  max-width: 700px;
-  margin: 15px auto;
-  padding: 15px;
+/* TRUSTED */
+
+.trusted {
   text-align: center;
-  background: rgba(0,0,0,0.6);
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  padding: 35px 15px;
 }
-.about h2, .terms h2 {
-  color: gold;
-  margin-bottom: 8px;
-  font-size: 20px;
+
+.trusted p {
+  max-width: 600px;
+  margin: auto;
+  color: #ddd;
 }
-.about p, .terms p {
-  color: #fff;
-  line-height: 1.4;
-  font-size: 13px;
+
+/* CARDS */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,.7);
+  border: 1px solid rgba(255,215,0,.55);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.3);
+  transition: .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 25px rgba(255,215,0,.17);
+}
+
+.card h3 {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #ddd;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.card .btn {
+  margin-top: 12px;
+}
+
+.price {
+  font-size: 29px;
+  color: var(--gold);
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+/* WHY CHOOSE US */
+
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
-  gap: 10px;
-  max-width: 1200px;
-  margin: 0 auto 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
 }
+
 .why-box {
-  background: rgba(0,0,0,0.6);
-  padding: 12px;
-  border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
-}
-.why-box h3 {
-  color: gold;
-  margin-bottom: 4px;
-  font-size: 13px;
-}
-.why-box p {
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-/* ---------------------- */
-/* EXIT POPUP STYLES */
-/* ---------------------- */
-.exit-popup {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.85);
-  z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-.exit-popup.show {
-  opacity: 1;
-  visibility: visible;
-}
-.exit-popup-content {
-  background: rgba(0,0,0,0.95);
-  border: 2px solid gold;
+  padding: 20px;
+  background: var(--card);
   border-radius: 10px;
-  padding: 20px 25px;
-  max-width: 380px;
   text-align: center;
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(255,215,0,0.5);
-}
-.exit-popup-content h2 {
-  color: gold;
-  font-size: 18px;
-  margin-bottom: 8px;
-}
-.exit-popup-content p {
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-#exit-contact-popup {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 6px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-.claim-btn, .close-btn {
-  display: inline-block;
-  padding: 10px 14px;
-  margin: 3px;
-  border: none;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-.claim-btn {
-  background: gold;
-  color: #000;
-}
-.claim-btn:hover {
-  opacity: 0.85;
-  transform: scale(1.05);
-}
-.close-btn {
-  background: #444;
-  color: #fff;
-}
-.close-btn:hover {
-  opacity: 0.85;
-  transform: scale(1.05);
+  border: 1px solid #333;
 }
 
-/* ---------------------- */
+.why-box h3 {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* FAQ */
+
+.faq {
+  max-width: 800px;
+  margin: auto;
+}
+
+.faq-item {
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid #333;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.faq-question {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 17px;
+  background: transparent;
+  color: var(--gold);
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  background: #252525;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 17px 16px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.faq-icon {
+  font-size: 20px;
+}
+
+/* CONTACT FORM */
+
+.contact {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  background: rgba(0,0,0,.8);
+  border: 1px solid rgba(255,215,0,.6);
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.4);
+}
+
+.contact h3 {
+  text-align: center;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.contact label {
+  display: block;
+  color: #eee;
+  font-size: 13px;
+  margin: 12px 0 5px;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  border: 1px solid #666;
+  background: #222;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255,215,0,.15);
+}
+
+.contact textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact select option {
+  background: #222;
+  color: white;
+}
+
+.price-summary {
+  margin: 18px 0;
+  padding: 15px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #151515;
+  text-align: center;
+}
+
+.price-summary p {
+  margin: 5px;
+}
+
+#price-display {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+#original-price {
+  color: #888;
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+
+#discount-label {
+  color: #55d88a;
+  font-weight: bold;
+}
+
+.form-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 7px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.form-message.success {
+  display: block;
+  background: #12351f;
+  color: #79e89b;
+}
+
+.form-message.error {
+  display: block;
+  background: #461818;
+  color: #ffaaaa;
+}
+
+/* ABOUT AND TERMS */
+
+.info-box {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 25px;
+  text-align: center;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.info-box h2 {
+  color: var(--gold);
+}
+
+/* OFFERS */
+
+.offer-card {
+  text-align: center;
+}
+
+/* EXIT POPUP */
+
+.exit-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.88);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.exit-popup.show {
+  display: flex;
+}
+
+.popup-content {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  background: #111;
+  border: 2px solid var(--gold);
+  border-radius: 13px;
+  text-align: center;
+  box-shadow: 0 0 35px rgba(255,215,0,.2);
+}
+
+.popup-content h2 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.popup-content p {
+  font-size: 14px;
+}
+
+.popup-content input,
+.popup-content select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 7px;
+  border: 1px solid #777;
+  background: #222;
+  color: white;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.popup-buttons button {
+  flex: 1;
+}
+
+.close-x {
+  display: block;
+  margin: 0 0 10px auto;
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 23px;
+}
+
 /* FOOTER */
-/* ---------------------- */
+
 footer {
   text-align: center;
-  padding: 20px;
-  color: #777;
-  background: rgba(0,0,0,0.8);
-  margin-top: 15px;
-  border-top: 2px solid gold;
-  font-size: 13px;
+  padding: 30px 15px;
+  margin-top: 35px;
+  background: #050505;
+  border-top: 2px solid var(--gold);
+  color: #999;
 }
 
-/* ---------------------- */
-/* RESPONSIVE */
-/* ---------------------- */
-@media(max-width:768px){
-  .panel-container { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 26px; }
-  .hero p { font-size: 14px; }
-  .contact h2 { font-size: 16px; }
-  body { transform: none; width: auto; }
+footer a {
+  color: var(--gold);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+  header {
+    padding: 12px 16px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #080808;
+    border-bottom: 1px solid var(--gold);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 7px;
+  }
+
+  .hero {
+    padding: 65px 15px 45px;
+  }
+
+  .hero > p {
+    font-size: 15px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 30px 0;
+  }
+
+  .contact {
+    padding: 18px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin: auto;
+  }
+
+  .popup-buttons {
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <div class="logo">Nexusweb</div>
+  <a href="#home" class="logo">Nexusweb</a>
+
+  <button type="button" class="menu-toggle" id="menu-toggle"
+    aria-label="Toggle navigation" aria-expanded="false">
+    ☰ Menu
+  </button>
+
+  <nav class="nav-links" id="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#offers">Offers</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact" class="nav-pay">Pay & Book</a>
+  </nav>
 </header>
 
-<a href="#contact" class="sticky-btn">💳 Pay & Book</a>
-
 <main>
+
 <!-- HERO -->
-<section class="hero">
-<h1>High-Converting Websites Delivered Fast</h1>
-<p>Get more bookings for your business with professional websites built in 24-72 hours.</p>
-<a href="#contact" class="cta-btn">💳 Get Started Now</a>
+
+<section class="hero" id="home">
+
+  <h1>High-Converting Websites <span>Delivered Fast</span></h1>
+
+  <p>
+    Professional websites designed to help your business grow.
+    Fast delivery, modern designs, and reliable support.
+  </p>
+
+<section class="contract-section">
+
+  <div class="contract-card">
+
+    <div class="contract-header">
+
+   <img src="nexus-coin-logo.jpeg"
+     alt="Nexusweb Coin Logo"
+     class="contract-logo">
+
+      <div class="contract-title">
+
+        <h2>Nexus Web</h2>
+
+      </div>
+
+      <span class="verified-badge">● Official</span>
+
+    </div>
+
+    <div class="contract-label">SOLANA CONTRACT ADDRESS</div>
+
+    <div class="contract-address-row">
+
+      <code id="myCA">Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw</code>
+
+    </div>
+
+    <button type="button" id="copyCAButton" class="copy-ca-btn">
+
+      ▢ COPY CONTRACT ADDRESS
+
+    </button>
+
+    <p id="caStatus" class="copy-status" role="status" aria-live="polite"></p>
+
+    <div class="contract-footer">
+
+      <span>NETWORK</span>
+
+      <strong>Solana</strong>
+
+    </div>
+
+  </div>
+
 </section>
 
+<style>
+
+.contract-section {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 25px 15px;
+
+}
+
+.contract-card {
+
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(145deg, #202020, #090909);
+
+  border: 1px solid rgba(255,215,0,0.7);
+
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+
+}
+
+.contract-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+
+}
+
+.contract-logo {
+
+  width: 60px;
+
+  height: 60px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  flex-shrink: 0;
+
+  border: 2px solid #39ff14;
+
+  box-shadow: 0 0 15px rgba(57,255,20,0.5);
+
+}
+
+.contract-title h2 {
+
+  color: white;
+
+  font-size: 17px;
+
+  margin: 0;
+
+}
+
+.verified-badge {
+
+  margin-left: auto;
+
+  color: #55d88a;
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  white-space: nowrap;
+
+}
+
+.contract-label {
+
+  color: #ffe66b;
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  letter-spacing: 1.5px;
+
+  margin-bottom: 9px;
+
+}
+
+.contract-address-row {
+
+  background: #080808;
+
+  border: 1px solid #444;
+
+  border-radius: 9px;
+
+  padding: 17px 14px;
+
+  margin-bottom: 12px;
+
+  overflow-x: auto;
+
+}
+
+.contract-address-row code {
+
+  display: block;
+
+  color: white;
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+  white-space: nowrap;
+
+  user-select: all;
+
+}
+
+.copy-ca-btn {
+
+  width: 100%;
+
+  padding: 15px;
+
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+
+  color: #080808;
+
+  border: none;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.7px;
+
+  cursor: pointer;
+
+}
+
+.copy-ca-btn:active {
+
+  transform: scale(0.98);
+
+}
+
+.copy-status {
+
+  min-height: 18px;
+
+  text-align: center;
+
+  color: #55ff9a;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  margin: 10px 0;
+
+}
+
+.contract-footer {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-top: 1px solid #444;
+
+  padding-top: 14px;
+
+  margin-top: 5px;
+
+}
+
+.contract-footer span {
+
+  color: #ddd;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+}
+
+.contract-footer strong {
+
+  color: white;
+
+  font-size: 12px;
+
+}
+
+@media(max-width: 480px) {
+
+  .contract-card {
+
+    padding: 17px;
+
+  }
+
+  .contract-header h2 {
+
+    font-size: 14px;
+
+  }
+
+  .contract-address-row code {
+
+    font-size: 11px;
+
+  }
+
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  function setupContractCopy() {
+
+    const button = document.getElementById("copyCAButton");
+
+    const addressElement = document.getElementById("myCA");
+
+    const status = document.getElementById("caStatus");
+
+    if (!button || !addressElement || !status) return;
+
+    // Prevent duplicate click handlers
+
+    if (button.dataset.copyReady === "true") return;
+
+    button.dataset.copyReady = "true";
+
+    button.addEventListener("click", function () {
+
+      const address = addressElement.textContent.trim();
+
+      // Create a temporary field to copy the address
+
+      const temp = document.createElement("textarea");
+
+      temp.value = address;
+
+      temp.setAttribute("readonly", "");
+
+      temp.style.position = "fixed";
+
+      temp.style.top = "0";
+
+      temp.style.left = "-9999px";
+
+      temp.style.opacity = "0";
+
+      document.body.appendChild(temp);
+
+      temp.focus();
+
+      temp.select();
+
+      temp.setSelectionRange(0, temp.value.length);
+
+      let successful = false;
+
+      try {
+
+        successful = document.execCommand("copy");
+
+      } catch (error) {
+
+        successful = false;
+
+      }
+
+      temp.remove();
+
+      if (successful) {
+
+        button.textContent = "✓ ADDRESS COPIED!";
+
+        status.textContent = "✓ SUCCESS! Solana contract address copied to clipboard.";
+
+        status.style.color = "#55ff9a";
+
+        button.style.background = "#55d88a";
+
+        setTimeout(function () {
+
+          button.textContent = "▢ COPY CONTRACT ADDRESS";
+
+          button.style.background = "";
+
+        }, 3000);
+
+      } else {
+
+        status.textContent = "Copy was blocked by your browser. Please select the address above and copy it manually.";
+
+        status.style.color = "#ff7777";
+
+        // Make manual copying easier
+
+        addressElement.focus?.();
+
+      }
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", setupContractCopy);
+
+  } else {
+
+    setupContractCopy();
+
+  }
+
+})();
+
+</script>
+
+ <div class="hero-buttons">
+    <a href="#services" class="btn">Explore Packages</a>
+    <a href="#contact" class="btn btn-outline">Get Started</a>
+  </div>
+
 <!-- TRUSTED -->
-<section class="section trusted-section">
-<h2>Trusted by 50+ Businesses</h2>
-<div class="gold-line"></div>
-<p>Hundreds of businesses rely on Nexusweb for fast, high-converting websites. Join our growing list of satisfied clients!</p>
+
+<section class="trusted">
+  <h2>Trusted by 50+ Businesses</h2>
+  <div class="gold-line"></div>
+  <p>
+    Hundreds of businesses rely on Nexusweb for fast,
+    professional websites. Join our growing list of clients!
+  </p>
 </section>
 
 <!-- SERVICES -->
-<section class="section">
-<h2>Our Services</h2>
-<div class="gold-line"></div>
-<div class="panel-container">
-  <div class="panel luxury-card"><h3>Starter ($400)</h3><p>1 page site (basic info + booking link)</p><a href="#contact" class="service-btn yellow">💳 Pay & Book</a></div>
-  <div class="panel luxury-card"><h3>Growth ($800)</h3><p>Multi-page site + booking + basic SEO. 24/7 support, personal contact, money-back guarantee.</p><a href="#contact" class="service-btn yellow">💳 Pay & Book</a></div>
-  <div class="panel luxury-card"><h3>Premium ($1500)</h3><p>Full website + branding + optimization. Includes personal phone, 24/7 support, 6-month bug fix policy.</p><a href="#contact" class="service-btn yellow">💳 Pay & Book</a></div>
-</div>
+
+<section class="section" id="services">
+
+  <h2>Our Services</h2>
+  <div class="gold-line"></div>
+
+  <p class="section-intro">
+    Choose the website package that fits your business.
+  </p>
+
+  <div class="card-grid">
+
+    <article class="card">
+      <h3>Starter</h3>
+      <div class="price">$400</div>
+      <p>
+        One-page professional website.<br>
+        Business information.<br>
+        Mobile-friendly design.<br>
+        Booking link integration.
+      </p>
+      <button type="button" class="btn btn-block select-package"
+        data-package="Starter ($400)">
+        Choose Starter
+      </button>
+    </article>
+
+    <article class="card">
+      <h3>Growth</h3>
+      <div class="price">$800</div>
+      <p>
+        Multi-page website.<br>
+        Booking integration.<br>
+        Basic SEO optimization.<br>
+        24/7 text support.<br>
+        Personal contact.
+      </p>
+      <button type="button" class="btn btn-block select-package"
+        data-package="Growth ($800)">
+        Choose Growth
+      </button>
+    </article>
+
+    <article class="card">
+      <h3>Premium</h3>
+      <div class="price">$1500</div>
+      <p>
+        Full professional website.<br>
+        Branding and optimization.<br>
+        Personal phone contact.<br>
+        24/7 text support.<br>
+        Six-month bug-fix policy.
+      </p>
+      <button type="button" class="btn btn-block select-package"
+        data-package="Premium ($1500)">
+        Choose Premium
+      </button>
+    </article>
+
+  </div>
 </section>
 
 <!-- PORTFOLIO -->
-<section class="section">
-<h2>Our Work</h2>
-<div class="gold-line"></div>
-<div class="panel-container">
-<div class="panel luxury-card"><h3>HVAC Business Website</h3><p>Professional HVAC website designed to increase bookings and local visibility.</p><a href="https://absolutecomforts.com/" target="_blank" class="service-btn yellow">View Website</a></div>
-<div class="panel luxury-card"><h3>LuxeHairStudio Template</h3><p>Modern website template for beauty salons and hair studios. Optimized for mobile and SEO.</p><a href="https://yoboinoah.github.io/LuxeHairStudio/" target="_blank" class="service-btn yellow">View Template</a></div>
-</div>
+
+<section class="section" id="portfolio">
+
+  <h2>Our Work</h2>
+  <div class="gold-line"></div>
+
+  <div class="card-grid">
+
+    <article class="card">
+      <h3>HVAC Business Website</h3>
+      <p>
+        Professional HVAC website designed to increase
+        bookings and local visibility.
+      </p>
+      <a href="https://absolutecomforts.com/"
+        target="_blank" rel="noopener noreferrer"
+        class="btn">
+        View Website ↗
+      </a>
+    </article>
+
+    <article class="card">
+      <h3>LuxeHairStudio Template</h3>
+      <p>
+        Modern website template for beauty salons and
+        hair studios. Optimized for mobile and SEO.
+      </p>
+      <a href="https://yoboinoah.github.io/LuxeHairStudio/"
+        target="_blank" rel="noopener noreferrer"
+        class="btn">
+        View Template ↗
+      </a>
+    </article>
+
+  </div>
 </section>
 
 <!-- SPECIAL OFFERS -->
-<section class="section special-offers">
-<h2>Special Offers</h2>
-<div class="gold-line"></div>
-<div class="panel-container">
-<div class="panel luxury-card special-offer-trigger"><h3>🚀 Launch Discount - 15% Off</h3><p>Get your custom website built this month and save 15% on any package.</p></div>
-<div class="panel luxury-card special-offer-trigger"><h3>🔍 Free SEO Audit</h3><p>Claim a free SEO audit if you sign up before May 1st.</p></div>
-<div class="panel luxury-card special-offer-trigger"><h3>🎁 Buy 1 Premium, Get 1 Free</h3><p>Purchase a Premium package and get an additional website free.</p></div>
-</div>
+
+<section class="section" id="offers">
+
+  <h2>Special Offers</h2>
+  <div class="gold-line"></div>
+
+  <div class="card-grid">
+
+    <article class="card offer-card">
+      <h3>🚀 Launch Discount</h3>
+      <p>Save 15% on an eligible website package.</p>
+      <button type="button" class="btn claim-offer">
+        Claim 15% Off
+      </button>
+    </article>
+
+    <article class="card offer-card">
+      <h3>🔍 Free SEO Audit</h3>
+      <p>Ask us about a free SEO audit when you sign up.</p>
+      <a href="#contact" class="btn">Get Started</a>
+    </article>
+
+    <article class="card offer-card">
+      <h3>🎁 Premium Offer</h3>
+      <p>Ask about our Premium package promotional offers.</p>
+      <a href="#contact" class="btn">Learn More</a>
+    </article>
+
+  </div>
 </section>
 
 <!-- FAQ -->
-<section class="section">
-<h2>FAQs</h2>
-<div class="gold-line"></div>
-<div class="faq-item"><h3>What happens after I purchase?</h3><p>After you pay & book, you’ll get a personal contact and we begin building your website immediately.</p></div>
-<div class="faq-item"><h3>Delivery Time?</h3><p>24h for Starter, 48h for Growth, 72h for Premium packages.</p></div>
-<div class="faq-item"><h3>Can I request changes?</h3><p>6-month policy for bug fixes, feedback, and site changes.</p></div>
-<div class="faq-item"><h3>Money-back Guarantee?</h3><p>If your website gets flagged, you get a full refund. No questions asked.</p></div>
-</section>
 
-<!-- MAP -->
-<section class="section">
-  <h2>Interactive Map</h2>
+<section class="section" id="faq">
+
+  <h2>Frequently Asked Questions</h2>
   <div class="gold-line"></div>
-  <div class="map-container" style="display:flex; justify-content:center; margin-top:10px;">
-    <iframe
-      src="https://www.google.com/maps?q=USA&hl=en&z=4&output=embed"
-      width="800"
-      height="450"
-      style="border:0; border-radius:8px;"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+
+  <div class="faq">
+
+    <div class="faq-item">
+      <button class="faq-question" type="button"
+        aria-expanded="false">
+        What happens after I purchase?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        After your booking is submitted and payment is completed,
+        we contact you and begin the website development process.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button"
+        aria-expanded="false">
+        What is the delivery time?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Starter: approximately 24 hours.<br>
+        Growth: approximately 48 hours.<br>
+        Premium: approximately 72 hours.
+        Delivery depends on receiving the necessary information
+        and materials.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button"
+        aria-expanded="false">
+        Can I request changes?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Our six-month policy covers eligible bug fixes,
+        feedback, and website changes according to the
+        agreed package terms.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button"
+        aria-expanded="false">
+        Do you offer a money-back guarantee?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Refund eligibility is subject to the circumstances
+        and the written agreement for your project.
+        Contact us for the full terms.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button"
+        aria-expanded="false">
+        What payment methods do you accept?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        We currently offer Cash App, Venmo, and PayPal.
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="section">
-<h2>Testimonials</h2>
-<div class="gold-line"></div>
-<div class="panel-container">
-<div class="panel luxury-card"><h3>Client 1</h3><p>"Nexusweb built my website in 2 days and I started getting more calls immediately."</p>⭐⭐⭐⭐⭐</div>
-<div class="panel luxury-card"><h3>Client 2</h3><p>"Super easy process. No meetings needed and everything was handled for me."</p>⭐⭐⭐⭐⭐</div>
-<div class="panel luxury-card"><h3>Client 3</h3><p>"The 6-month support policy is huge. They actually update the site based on feedback."</p>⭐⭐⭐⭐⭐</div>
-</div>
+
+<section class="section" id="testimonials">
+
+  <h2>Testimonials</h2>
+  <div class="gold-line"></div>
+
+  <div class="card-grid">
+
+    <article class="card">
+      <h3>Client 1</h3>
+      <p>
+        "Nexusweb built my website in 2 days and I started
+        getting more calls immediately."
+      </p>
+      <div>⭐⭐⭐⭐⭐</div>
+    </article>
+
+    <article class="card">
+      <h3>Client 2</h3>
+      <p>
+        "Super easy process. No meetings needed and
+        everything was handled for me."
+      </p>
+      <div>⭐⭐⭐⭐⭐</div>
+    </article>
+
+    <article class="card">
+      <h3>Client 3</h3>
+      <p>
+        "The 6-month support policy is huge. They actually
+        update the site based on feedback."
+      </p>
+      <div>⭐⭐⭐⭐⭐</div>
+    </article>
+
+  </div>
 </section>
 
-<!-- PAY & BOOK FORM -->
+<!-- PAY AND BOOK -->
+
 <section class="section" id="contact">
+
   <h2>Pay & Book</h2>
+  <div class="gold-line"></div>
+
+  <p class="section-intro">
+    Complete the form below to submit your website booking.
+  </p>
+
   <div class="contact">
-    <form id="booking-form" action="https://formspree.io/f/xvzvwzbe" method="POST">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="tel" name="phone" placeholder="Phone Number" required>
-      <textarea name="details" placeholder="Business / Notes"></textarea>
-   <select name="package" required>
-  <option value="" disabled selected>Select Package</option>
-  <option>Starter ($400)</option>
-  <option>Growth ($800)</option>
-  <option>Premium ($1500)</option>
-</select>
-<span id="price-display" style="font-weight:bold; margin-left:10px;">$0</span>
-      <select name="payment" required id="payment-method">
-        <option value="" disabled selected>Select Payment Method</option>
+
+    <h3>Start Your Website Today</h3>
+
+    <form id="booking-form"
+      action="https://formspree.io/f/xvzvwzbe"
+      method="POST">
+
+      <label for="customer-name">Your Name *</label>
+      <input id="customer-name" type="text"
+        name="name" placeholder="Your Name" required>
+
+      <label for="customer-email">Email Address *</label>
+      <input id="customer-email" type="email"
+        name="email" placeholder="Email Address" required>
+
+      <label for="customer-phone">Phone Number *</label>
+      <input id="customer-phone" type="tel"
+        name="phone" placeholder="Phone Number" required>
+
+      <label for="business-details">Business / Project Details</label>
+      <textarea id="business-details"
+        name="details"
+        placeholder="Tell us about your business and the website you need..."></textarea>
+
+      <label for="package">Choose Your Package *</label>
+      <select name="package" id="package" required>
+        <option value="">Select Package</option>
+        <option value="Starter ($400)">Starter ($400)</option>
+        <option value="Growth ($800)">Growth ($800)</option>
+        <option value="Premium ($1500)">Premium ($1500)</option>
+      </select>
+
+      <label for="payment-method">Payment Method *</label>
+      <select name="payment" id="payment-method" required>
+        <option value="">Select Payment Method</option>
         <option value="cashapp">Cash App</option>
         <option value="venmo">Venmo</option>
         <option value="paypal">PayPal</option>
       </select>
 
-      <!-- HIDDEN INPUTS -->
-      <input type="hidden" name="price" value="">
-      <input type="hidden" name="discount" value="0">
-      <input type="hidden" name="_subject" value="New Booking from Nexusweb">
-      <input type="hidden" name="_template" value="table">
+      <div class="price-summary">
+        <p>Your Package Price</p>
+        <p>
+          <span id="original-price"></span>
+          <span id="price-display">$0</span>
+        </p>
+        <p id="discount-label"></p>
+      </div>
 
-      <button type="submit">Pay & Book</button>
-      <p id="success-msg" style="display:none;color:gold;margin-top:6px;">✅ Thank you! Your booking has been sent.</p>
+      <input type="hidden" name="discount" value="0">
+      <input type="hidden" name="price" value="0">
+      <input type="hidden" name="_subject"
+        value="New Nexusweb Website Booking">
+
+      <!-- Formspree spam protection -->
+      <input type="text" name="_gotcha"
+        tabindex="-1" autocomplete="off"
+        style="position:absolute;left:-9999px;">
+
+      <button type="submit" class="btn btn-block"
+        id="submit-button">
+        SUBMIT BOOKING & PAY
+      </button>
+
+      <div id="form-message" class="form-message"
+        role="status" aria-live="polite"></div>
+
+      <p style="font-size:12px;color:#999;text-align:center;margin-top:12px;">
+        Your booking information will be submitted before
+        you are redirected to your selected payment provider.
+      </p>
+
     </form>
+
   </div>
 </section>
 
-<!-- WHY CHOOSE NEXUSWEB -->
-<section class="section">
-<h2>Why Choose Nexusweb</h2>
-<div class="gold-line"></div>
-<div class="why-grid">
-<div class="why-box"><h3>Proven Results</h3><p>Websites that increase bookings, engagement, and conversions.</p></div>
-<div class="why-box"><h3>Hassle-Free</h3><p>24/7 text support. Personal contact for each client.</p></div>
-<div class="why-box"><h3>Fast Delivery</h3><p>Websites delivered within 24-72 hours depending on package.</p></div>
-<div class="why-box"><h3>Money-Back Guarantee</h3><p>If your website gets flagged, you get a full refund.</p></div>
-</div>
+<!-- WHY CHOOSE US -->
+
+<section class="section" id="why-us">
+
+  <h2>Why Choose Nexusweb?</h2>
+  <div class="gold-line"></div>
+
+  <div class="why-grid">
+
+    <div class="why-box">
+      <h3>Proven Results</h3>
+      <p>Websites designed to improve bookings and conversions.</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Hassle-Free</h3>
+      <p>24/7 text support and personal contact.</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Fast Delivery</h3>
+      <p>Delivery within 24-72 hours depending on your package.</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Support</h3>
+      <p>Six-month policy for eligible bug fixes and changes.</p>
+    </div>
+
+  </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section">
-<h2>How It Works</h2>
-<div class="gold-line"></div>
-<div class="panel-container">
-<div class="panel luxury-card"><h3>Step 1</h3><p>Choose your package.</p></div>
-<div class="panel luxury-card"><h3>Step 2</h3><p>Pay & book via your chosen payment method.</p></div>
-<div class="panel luxury-card"><h3>Step 3</h3><p>Receive your website in 24-72 hours.</p></div>
-</div>
+
+<section class="section" id="how-it-works">
+
+  <h2>How It Works</h2>
+  <div class="gold-line"></div>
+
+  <div class="card-grid">
+
+    <article class="card">
+      <h3>Step 1</h3>
+      <p>Choose the package that fits your business.</p>
+    </article>
+
+    <article class="card">
+      <h3>Step 2</h3>
+      <p>Submit your booking information and complete payment.</p>
+    </article>
+
+    <article class="card">
+      <h3>Step 3</h3>
+      <p>We contact you and begin building your website.</p>
+    </article>
+
+  </div>
 </section>
 
-<!-- ABOUT OUR COMPANY -->
-<section class="section about">
+<!-- ABOUT -->
+
+<section class="section info-box" id="about">
   <h2>About Our Company</h2>
-  <p>Nexusweb builds websites that bring more bookings to your business without the hassle. We are professional, fast, and reliable. Our team handles design, SEO, and optimization so you can focus on your business. Clients receive 24/7 text support, a personal contact number, and a money-back guarantee if any issues arise. We also offer a 6-month policy for bug fixes, client feedback, and website changes after purchase.</p>
+  <p>
+    Nexusweb builds professional websites that help businesses
+    improve their online presence and attract more customers.
+    Our services include website design, SEO, branding,
+    optimization, and booking integration.
+  </p>
+  <p>
+    We aim to provide fast delivery, personal communication,
+    and ongoing support for our clients.
+  </p>
 </section>
 
-<!-- TERMS & AGREEMENT -->
-<section class="section terms">
+<!-- TERMS -->
+
+<section class="section info-box" id="terms">
   <h2>Terms & Agreement</h2>
-  <p>Your purchase is final after payment. Nexusweb reserves the right to terminate services at any time. The client has a 6-month policy for bug fixes and website changes. Nexusweb guarantees website delivery within 24-72 hours depending on the package. If the website gets flagged, you get your money-back guarantee — no problems.</p>
+  <p>
+    Project pricing and scope are based on the selected package
+    and agreed project details. Delivery estimates are 24-72
+    hours depending on the package and receipt of required
+    materials. Eligible bug fixes and website changes are
+    covered by the applicable six-month policy.
+  </p>
+  <p>
+    Refunds, cancellations, revisions, and additional work
+    are subject to the written agreement between Nexusweb
+    and the client. Please contact us with questions before
+    purchasing.
+  </p>
 </section>
 
-<!-- EXIT POPUP -->
+</main>
 
-<div id="exit-popup" class="exit-popup">
-  <div class="exit-popup-content">
-    <h2>Wait! Special Offer 🎁</h2>
-    <p>Enter your email or phone to claim your 15% discount!</p>
-    <p>⏳ Offer expires in: <span id="exit-timer">24:00:00</span></p>
-    <input type="text" id="exit-contact-popup" placeholder="Email or Phone">
+<!-- EXIT DISCOUNT POPUP -->
+
+<div class="exit-popup" id="exit-popup"
+  role="dialog" aria-modal="true"
+  aria-labelledby="popup-title">
+
+  <div class="popup-content">
+
+    <button type="button" class="close-x"
+      id="close-popup-x" aria-label="Close popup">×</button>
+
+    <h2 id="popup-title">Wait! Special Offer 🎁</h2>
+
+    <p>
+      Claim your 15% discount on a Nexusweb website package!
+    </p>
+
+    <p>
+      ⏳ Offer expires in:
+      <strong id="exit-timer">24:00:00</strong>
+    </p>
+
+    <input type="text" id="exit-contact-popup"
+      placeholder="Your Email or Phone">
+
     <select id="exit-payment-method">
-      <option value="" disabled selected>Select Payment Method</option>
+      <option value="">Select Payment Method (Optional)</option>
       <option value="cashapp">Cash App</option>
       <option value="venmo">Venmo</option>
       <option value="paypal">PayPal</option>
     </select>
-    <button class="claim-btn" onclick="submitExitContact()">Claim Discount</button>
-    <button class="close-btn" onclick="closeExitPopup()">Close</button>
+
+    <div class="popup-buttons">
+      <button type="button" class="btn"
+        id="claim-discount">
+        CLAIM 15% OFF
+      </button>
+
+      <button type="button" class="btn btn-dark"
+        id="close-popup">
+        Close
+      </button>
+    </div>
+
+    <p id="popup-message" aria-live="polite"
+      style="color:#55d88a;margin-top:10px;"></p>
+
   </div>
 </div>
 
+<!-- FOOTER -->
+
 <footer>
-<p>&copy; 2026 Nexusweb | All Rights Reserved</p>
+
+  <h2 style="color:var(--gold);">Nexusweb</h2>
+
+  <p>Professional Websites. Fast Delivery. Reliable Support.</p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+    <a href="#terms">Terms</a>
+  </div>
+
+  <p>
+    Contact:
+    <a href="tel:+12484082328">248-408-2328</a>
+  </p>
+
+  <p>&copy; 2026 Nexusweb | All Rights Reserved</p>
+
 </footer>
 
-<!-- LIVE CHAT (Tawk.to) -->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/69cbd4f336cad41c38488fc1/1jl23fm1d';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
+<!-- TAWK.TO LIVE CHAT -->
+
+<script>
+var Tawk_API = Tawk_API || {};
+var Tawk_LoadStart = new Date();
+
+(function() {
+  var s1 = document.createElement("script");
+  var s0 = document.getElementsByTagName("script")[0];
+
+  s1.async = true;
+  s1.src = 'https://embed.tawk.to/69cbd4f336cad41c38488fc1/1jl23fm1d';
+  s1.charset = 'UTF-8';
+  s1.setAttribute('crossorigin', '*');
+
+  s0.parentNode.insertBefore(s1, s0);
 })();
 </script>
 
+<!-- WEBSITE FUNCTIONALITY -->
+
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", function() {
 
-  // =========================
-  // GA4 HELPER
-  // =========================
-  function trackGA4Event(eventName, category, label, value = 1) {
-    if (typeof gtag === 'function') {
-      gtag('event', eventName, {
-        event_category: category,
-        event_label: label,
-        value: value
-      });
+  /* =================================
+     GOOGLE ANALYTICS
+  ================================= */
+
+  function track(eventName, details = {}) {
+    if (typeof gtag === "function") {
+      gtag("event", eventName, details);
     }
   }
 
-  // =========================
-  // PAGE VIEW
-  // =========================
-  gtag('event', 'page_view', {
+  track("page_view", {
     page_title: document.title,
-    page_location: window.location.href,
-    page_path: window.location.pathname
+    page_location: window.location.href
   });
 
-  // =========================
-  // TIME ON PAGE
-  // =========================
-  let startTime = Date.now();
-  window.addEventListener('beforeunload', () => {
-    let timeSpent = Math.round((Date.now() - startTime) / 1000);
-    trackGA4Event('time_on_page', 'Engagement', timeSpent);
+  const params = new URLSearchParams(window.location.search);
+
+  track("lead_source", {
+    source: params.get("utm_source") ||
+      document.referrer || "direct"
   });
 
-  // =========================
-  // ERROR TRACKING
-  // =========================
-  window.addEventListener('error', e => {
-    trackGA4Event('js_error', 'Error', e.message);
+  /* =================================
+     MOBILE NAVIGATION
+  ================================= */
+
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  menuToggle.addEventListener("click", function() {
+    const open = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", String(open));
   });
 
-  // =========================
-  // TRAFFIC SOURCE
-  // =========================
-  const urlParams = new URLSearchParams(window.location.search);
-  const utmSource = urlParams.get('utm_source') || document.referrer || 'direct';
-  trackGA4Event('lead_source', 'Source', utmSource);
-
-  // =========================
-  // SCROLL TRACKING
-  // =========================
-  const scrollTracked = {};
-  window.addEventListener('scroll', () => {
-    const scroll = window.scrollY + window.innerHeight;
-    const docHeight = document.documentElement.scrollHeight;
-    const percent = Math.floor((scroll / docHeight) * 100);
-    [25,50,75,100].forEach(p => {
-      if (percent >= p && !scrollTracked[p]) {
-        trackGA4Event('scroll_depth', 'Scroll', p + '%');
-        scrollTracked[p] = true;
-      }
+  navLinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 
-  // =========================
-  // CLICK TRACKING
-  // =========================
-  document.addEventListener('click', e => {
-    const target = e.target.closest('a, button');
-    if (!target) return;
+  /* =================================
+     COPY CONTRACT ADDRESS
+  ================================= */
 
-    if (target.classList.contains('cta-btn') || target.classList.contains('sticky-btn') || target.classList.contains('service-btn')) {
-      trackGA4Event('cta_click', 'CTA', target.textContent.trim());
-    }
+  const copyButton = document.getElementById("copyCAButton");
+  const addressField = document.getElementById("myCA");
+  const copyStatus = document.getElementById("caStatus");
 
-    if (target.tagName === "A" && target.target === "_blank") {
-      trackGA4Event('outbound_click', 'Outbound', target.href);
-    }
+  copyButton.addEventListener("click", async function() {
 
-    if (target.getAttribute('href')?.startsWith("#")) {
-      trackGA4Event('internal_click', 'Navigation', target.getAttribute('href'));
-    }
+    const address = addressField.value.trim();
 
-    if (target.getAttribute('href')?.startsWith("tel:")) {
-      trackGA4Event('phone_click', 'Contact', target.href);
-    }
-  });
-
-  // =========================
-  // BOOKING FORM + PRICE
-  // =========================
-  const bookingForm = document.getElementById("booking-form");
-  const successMsg = document.getElementById("success-msg");
-
-  function getDiscount() {
-    return parseFloat(bookingForm.querySelector('input[name="discount"]')?.value) || 0;
-  }
-
-  function calculatePrice(pkg, discount = 0) {
-    let base = 0;
-    if (pkg.includes('Starter')) base = 400;
-    else if (pkg.includes('Growth')) base = 800;
-    else if (pkg.includes('Premium')) base = 1500;
-    return discount ? base * (1 - discount/100) : base;
-  }
-
-  function updatePriceDisplay() {
-    const pkg = bookingForm.querySelector('select[name="package"]');
-    if (!pkg) return;
-
-    const basePrice = calculatePrice(pkg.value, 0);
-    const discount = getDiscount();
-    const final = calculatePrice(pkg.value, discount);
-
-    // Update hidden inputs
-    bookingForm.querySelector('input[name="price"]').value = final;
-    bookingForm.querySelector('input[name="discount"]').value = discount;
-
-    // Animate live price display
-    const priceDisplay = document.getElementById('price-display');
-    if (priceDisplay) {
-      if (discount > 0) {
-        let current = parseFloat(priceDisplay.getAttribute('data-current') || basePrice);
-        const step = (final - current) / 20;
-        let i = 0;
-        const animate = setInterval(() => {
-          current += step;
-          i++;
-          priceDisplay.innerHTML = `<span style="text-decoration: line-through; color:#888;">$${basePrice}</span> <span style="color:gold; font-weight:bold;">$${Math.round(current)}</span>`;
-          if (i >= 20) clearInterval(animate);
-        }, 20);
-        priceDisplay.setAttribute('data-current', final);
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(address);
       } else {
-        priceDisplay.textContent = `$${final}`;
-        priceDisplay.removeAttribute('data-current');
+        addressField.focus();
+        addressField.select();
+        addressField.setSelectionRange(0, address.length);
+
+        const copied = document.execCommand("copy");
+
+        if (!copied) throw new Error("Copy failed");
       }
+
+      copyStatus.textContent = "✓ ADDRESS COPIED SUCCESSFULLY!";
+      track("contract_address_copy");
+
+    } catch (error) {
+      addressField.focus();
+      addressField.select();
+      copyStatus.textContent =
+        "Select the highlighted address and copy it manually.";
     }
-  }
 
-  if (bookingForm) {
-    bookingForm.addEventListener('focusin', () => {
-      trackGA4Event('form_start', 'Booking Form', 'Started');
-    }, { once: true });
+  });
 
-    bookingForm.querySelector('select[name="package"]').addEventListener('change', updatePriceDisplay);
+  /* =================================
+     FAQ ACCORDION
+  ================================= */
 
-    document.getElementById('payment-method').addEventListener('change', e => {
-      trackGA4Event('payment_selected', 'Booking Form', e.target.value);
+  document.querySelectorAll(".faq-question").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      const item = button.closest(".faq-item");
+      const wasOpen = item.classList.contains("open");
+
+      item.classList.toggle("open", !wasOpen);
+      button.setAttribute("aria-expanded", String(!wasOpen));
+
+      button.querySelector(".faq-icon").textContent =
+        wasOpen ? "+" : "−";
+
+      track("faq_interaction", {
+        question: button.textContent.trim()
+      });
+
     });
 
-    bookingForm.querySelectorAll('input, select, textarea').forEach(input => {
-      input.addEventListener('blur', () => {
-        if (input.value) trackGA4Event('field_filled', 'Form', input.name);
+  });
+
+  /* =================================
+     BOOKING FORM AND PRICING
+  ================================= */
+
+  const form = document.getElementById("booking-form");
+  const packageSelect = document.getElementById("package");
+  const priceDisplay = document.getElementById("price-display");
+  const originalPrice = document.getElementById("original-price");
+  const discountLabel = document.getElementById("discount-label");
+  const discountInput = form.querySelector('[name="discount"]');
+  const priceInput = form.querySelector('[name="price"]');
+  const submitButton = document.getElementById("submit-button");
+  const formMessage = document.getElementById("form-message");
+
+  let discount = 0;
+
+  const prices = {
+    "Starter ($400)": 400,
+    "Growth ($800)": 800,
+    "Premium ($1500)": 1500
+  };
+
+  function calculatePrice() {
+    const base = prices[packageSelect.value] || 0;
+    const finalPrice = base * (1 - discount / 100);
+
+    priceDisplay.textContent = "$" + finalPrice.toFixed(2);
+    priceInput.value = finalPrice.toFixed(2);
+    discountInput.value = discount;
+
+    if (discount > 0 && base > 0) {
+      originalPrice.textContent = "$" + base.toFixed(2);
+      discountLabel.textContent =
+        discount + "% discount applied!";
+    } else {
+      originalPrice.textContent = "";
+      discountLabel.textContent = "";
+    }
+
+    return finalPrice;
+  }
+
+  packageSelect.addEventListener("change", function() {
+    calculatePrice();
+
+    track("select_package", {
+      package_name: packageSelect.value
+    });
+  });
+
+  /* =================================
+     SELECT PACKAGE BUTTONS
+  ================================= */
+
+  document.querySelectorAll(".select-package").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      packageSelect.value = button.dataset.package;
+      calculatePrice();
+
+      document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      track("package_button_click", {
+        package_name: button.dataset.package
+      });
+
+    });
+
+  });
+
+  /* =================================
+     APPLY DISCOUNT
+  ================================= */
+
+  function applyDiscount() {
+
+    discount = 15;
+    calculatePrice();
+
+    track("discount_applied", {
+      discount_percentage: 15
+    });
+
+    formMessage.className = "form-message success";
+    formMessage.textContent =
+      "✓ Your 15% discount has been applied!";
+
+    setTimeout(function() {
+      formMessage.className = "form-message";
+    }, 5000);
+
+  }
+
+  document.querySelectorAll(".claim-offer").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+      applyDiscount();
+
+      document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
       });
     });
 
-    bookingForm.addEventListener('submit', async e => {
-      e.preventDefault();
+  });
 
-      const formData = new FormData(bookingForm);
-      const pkg = bookingForm.querySelector('select[name="package"]')?.value || 'none';
-      const pay = bookingForm.querySelector('select[name="payment"]')?.value || 'none';
-      const price = parseFloat(bookingForm.querySelector('input[name="price"]')?.value) || 0;
+  /* =================================
+     PAYMENT URLS
+  ================================= */
 
-      trackGA4Event('form_submit', 'Booking', pkg);
-      gtag('event', 'form_submit', {
-        event_category: 'Booking',
-        event_label: pkg,
-        value: price,
-        currency: 'USD',
-        transport_type: 'beacon'
+  const paymentUrls = {
+    cashapp: "https://cash.app/$392shop",
+    venmo: "https://venmo.com/u/Nexus-Web",
+    paypal: "https://www.paypal.me/Nexusweb2026"
+  };
+
+  /* =================================
+     FORM SUBMISSION
+  ================================= */
+
+  form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const paymentMethod =
+      document.getElementById("payment-method").value;
+
+    if (!paymentUrls[paymentMethod]) {
+      formMessage.className = "form-message error";
+      formMessage.textContent = "Please select a payment method.";
+      return;
+    }
+
+    const selectedPackage = packageSelect.value;
+    const finalPrice = calculatePrice();
+
+    if (!finalPrice) {
+      formMessage.className = "form-message error";
+      formMessage.textContent = "Please select a package.";
+      return;
+    }
+
+    const formData = new FormData(form);
+
+    // Open a blank tab immediately during the click event.
+    // This avoids most browser popup-blocking problems.
+    const paymentWindow = window.open("about:blank", "_blank");
+
+    if (paymentWindow) {
+      paymentWindow.document.title = "Nexusweb Payment";
+      paymentWindow.document.body.innerHTML =
+        "<p style='font-family:Arial;padding:25px'>Your booking is being submitted. Please wait...</p>";
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING BOOKING...";
+
+    formMessage.className = "form-message";
+    formMessage.textContent = "";
+
+    track("begin_checkout", {
+      currency: "USD",
+      value: finalPrice,
+      package_name: selectedPackage,
+      payment_method: paymentMethod
+    });
+
+    try {
+
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+          "Accept": "application/json"
+        }
       });
 
-      const urls = {
-        cashapp: "https://cash.app/$392shop",
-        venmo: "https://venmo.com/u/Nexus-Web",
-        paypal: "https://www.paypal.me/Nexusweb2026"
-      };
-      if (urls[pay]) {
-        trackGA4Event('begin_checkout', 'Payment', pay);
-        window.open(urls[pay], "_blank");
+      if (!response.ok) {
+        throw new Error("Booking submission failed");
       }
 
-      try {
-        await fetch(bookingForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        successMsg.style.display = "block";
-        bookingForm.reset();
-        updatePriceDisplay();
-        setTimeout(() => successMsg.style.display = "none", 5000);
-      } catch {
-        trackGA4Event('form_error', 'Error', 'Formspree Failed');
+      track("generate_lead", {
+        currency: "USD",
+        value: finalPrice
+      });
+
+      track("form_submit", {
+        package_name: selectedPackage
+      });
+
+      formMessage.className = "form-message success";
+      formMessage.textContent =
+        "✓ Booking submitted successfully! Opening your payment provider...";
+
+      // Open the selected payment provider after successful submission.
+      if (paymentWindow && !paymentWindow.closed) {
+        paymentWindow.location.href = paymentUrls[paymentMethod];
+      } else {
+        window.location.assign(paymentUrls[paymentMethod]);
       }
 
-      if (/Mobi|Android/i.test(navigator.userAgent)) {
-        const smsBody = encodeURIComponent(
-          `New Booking:\nName: ${formData.get('name')}\nEmail: ${formData.get('email')}\nPhone: ${formData.get('phone')}\nPackage: ${pkg}\nPrice: $${price}\nDetails: ${formData.get('details')}`
-        );
-        setTimeout(() => window.location.href = `sms:2484082328?body=${smsBody}`, 800);
+      form.reset();
+
+      discount = 0;
+      calculatePrice();
+
+    } catch (error) {
+
+      if (paymentWindow && !paymentWindow.closed) {
+        paymentWindow.close();
       }
-    });
+
+      formMessage.className = "form-message error";
+      formMessage.textContent =
+        "We couldn't submit your booking. Please check your connection and try again.";
+
+      track("form_error", {
+        error_message: error.message
+      });
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = "SUBMIT BOOKING & PAY";
+
+    }
+
+  });
+
+  /* =================================
+     EXIT POPUP
+  ================================= */
+
+  const popup = document.getElementById("exit-popup");
+  const popupContact = document.getElementById("exit-contact-popup");
+  const popupPayment = document.getElementById("exit-payment-method");
+  const popupMessage = document.getElementById("popup-message");
+
+  let timerInterval = null;
+  let popupShown = false;
+
+  function closePopup() {
+    popup.classList.remove("show");
+    clearInterval(timerInterval);
+    sessionStorage.setItem("nexusPopupClosed", "true");
   }
 
-  // =========================
-  // EXIT POPUP
-  // =========================
-  let timerInterval;
-  function showExitPopup() {
-    const popup = document.getElementById('exit-popup');
-    if (!popup) return;
+  function showPopup() {
 
-    popup.classList.add('show');
-    trackGA4Event('exit_popup_view', 'Engagement', 'Shown');
+    if (popupShown || sessionStorage.getItem("nexusPopupClosed")) {
+      return;
+    }
 
-    let end = parseInt(localStorage.getItem('exitEnd')) || (Date.now() + 86400000);
-    localStorage.setItem('exitEnd', end);
+    popupShown = true;
+    popup.classList.add("show");
+
+    track("exit_popup_view");
+
+    let endTime = Number(localStorage.getItem("nexusExitEnd"));
+
+    if (!endTime || endTime < Date.now()) {
+      endTime = Date.now() + 86400000;
+      localStorage.setItem("nexusExitEnd", String(endTime));
+    }
 
     function updateTimer() {
-      let t = Math.floor((end - Date.now()) / 1000);
-      if (t <= 0) { document.getElementById('exit-timer').textContent = '00:00:00'; clearInterval(timerInterval); return; }
-      const h = String(Math.floor(t / 3600)).padStart(2, '0');
-      const m = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
-      const s = String(t % 60).padStart(2, '0');
-      document.getElementById('exit-timer').textContent = `${h}:${m}:${s}`;
+
+      const remaining = Math.max(
+        0,
+        Math.floor((endTime - Date.now()) / 1000)
+      );
+
+      const hours = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const seconds = String(remaining % 60).padStart(2, "0");
+
+      document.getElementById("exit-timer").textContent =
+        hours + ":" + minutes + ":" + seconds;
+
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+      }
+
     }
 
     updateTimer();
     timerInterval = setInterval(updateTimer, 1000);
+
   }
 
-  window.closeExitPopup = function() {
-    const popup = document.getElementById('exit-popup');
-    if (!popup) return;
-    popup.classList.remove('show');
-    clearInterval(timerInterval);
+  document.getElementById("close-popup").addEventListener("click", closePopup);
+  document.getElementById("close-popup-x").addEventListener("click", closePopup);
+
+  popup.addEventListener("click", function(event) {
+    if (event.target === popup) closePopup();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && popup.classList.contains("show")) {
+      closePopup();
+    }
+  });
+
+  /* =================================
+     EXIT POPUP DISCOUNT CLAIM
+  ================================= */
+
+  document.getElementById("claim-discount").addEventListener("click", function() {
+
+    const contact = popupContact.value.trim();
+
+    if (!contact) {
+      popupMessage.textContent = "Please enter your email or phone number.";
+      return;
+    }
+
+    applyDiscount();
+
+    // Transfer contact details to the main booking form.
+    if (contact.includes("@")) {
+      document.getElementById("customer-email").value = contact;
+    } else {
+      document.getElementById("customer-phone").value = contact;
+    }
+
+    if (popupPayment.value) {
+      document.getElementById("payment-method").value = popupPayment.value;
+    }
+
+    popupMessage.textContent = "✓ 15% discount applied! Complete your booking below.";
+
+    track("exit_lead", {
+      discount_percentage: 15
+    });
+
+    closePopup();
+
+    document.getElementById("contact").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  });
+
+  /* =================================
+     AUTOMATIC POPUP
+  ================================= */
+
+  if (!sessionStorage.getItem("nexusPopupClosed")) {
+    setTimeout(showPopup, 12000);
   }
 
-window.submitExitContact = function() {
-  const contact = document.getElementById('exit-contact-popup').value.trim();
-  const pay = document.getElementById('exit-payment-method')?.value || null;
-  if (!contact) return alert('Enter your email or phone!');
+  /* =================================
+     CLICK TRACKING
+  ================================= */
 
-  // Track exit popup lead
-  trackGA4Event('exit_lead', 'Popup', contact);
+  document.addEventListener("click", function(event) {
 
-  // Apply 15% discount
-  bookingForm.querySelector('input[name="discount"]').value = 15;
-  updatePriceDisplay();
-  alert('✅ 15% Discount applied!');
+    const target = event.target.closest("a, button");
 
-  // Close popup and scroll to Pay & Book form
-  closeExitPopup();
-  const bookingSection = document.getElementById('contact');
-  if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+    if (!target) return;
 
-  // Prepare SMS message for mobile users
-  const pkg = bookingForm.querySelector('select[name="package"]')?.value || 'none';
-  const price = parseFloat(bookingForm.querySelector('input[name="price"]')?.value) || 0;
-  const details = bookingForm.querySelector('textarea[name="details"]')?.value || '';
-  const smsBody = encodeURIComponent(
-    `New Booking:\nName: ${contact}\nPackage: ${pkg}\nPrice: $${price}\nDetails: ${details}`
-  );
+    if (target.matches("a[href^='#']")) {
+      track("internal_navigation", {
+        destination: target.getAttribute("href")
+      });
+    }
 
-  // Track payment and open URL if method is selected
-  if (pay) {
-    const urls = {
-      cashapp: "https://cash.app/$392shop",
-      venmo: "https://venmo.com/u/Nexus-Web",
-      paypal: "https://www.paypal.me/Nexusweb2026"
-    };
-    if (urls[pay]) {
-      trackGA4Event('begin_checkout', 'Popup Payment', pay);
+    if (target.matches("a[target='_blank']")) {
+      track("outbound_click", {
+        destination: target.href
+      });
+    }
 
-      if (/Mobi|Android/i.test(navigator.userAgent)) {
-        // On mobile, also trigger SMS tracking
-        setTimeout(() => window.location.href = `sms:2484082328?body=${smsBody}`, 800);
+  });
+
+  /* =================================
+     SCROLL DEPTH TRACKING
+  ================================= */
+
+  const trackedDepths = new Set();
+
+  window.addEventListener("scroll", function() {
+
+    const documentHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    if (documentHeight <= 0) return;
+
+    const percent = Math.round(
+      (window.scrollY / documentHeight) * 100
+    );
+
+    [25, 50, 75, 100].forEach(function(depth) {
+
+      if (percent >= depth && !trackedDepths.has(depth)) {
+        trackedDepths.add(depth);
+
+        track("scroll_depth", {
+          percent_scrolled: depth
+        });
       }
 
-      // Open payment link
-      window.open(urls[pay], "_blank");
-    }
-  } else if (/Mobi|Android/i.test(navigator.userAgent)) {
-    // If no payment selected, still send SMS on mobile
-    setTimeout(() => window.location.href = `sms:2484082328?body=${smsBody}`, 800);
-  }
-}
+    });
 
-  document.getElementById('exit-contact-popup').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+  }, { passive: true });
 
-  // AUTO SHOW POPUP AFTER 8 SECONDS
-  setTimeout(() => showExitPopup(), 8000);
+  /* =================================
+     INITIALIZE PRICE
+  ================================= */
+
+  calculatePrice();
 
 });
 </script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
