@@ -1,16 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>HTML pen</title>
-    
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
-<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +16,7 @@
 <meta property="og:url" content="https://nexusweb.us">
 
 <meta name="theme-color" content="#0d0d0d">
+<link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
 {
@@ -783,6 +773,7 @@ footer a {
     <a href="#offers">Offers</a>
     <a href="#faq">FAQs</a>
     <a href="#contact" class="nav-pay">Pay & Book</a>
+
   </nav>
 </header>
 
@@ -827,13 +818,33 @@ footer a {
 
     </div>
 
-    <button type="button" id="copyCAButton" class="copy-ca-btn">
+<button type="button" id="copyCAButton" class="copy-ca-btn">
+  ▢ COPY CONTRACT ADDRESS
+</button>
 
-      ▢ COPY CONTRACT ADDRESS
+<p id="caStatus" class="copy-status" role="status" aria-live="polite"></p>
 
-    </button>
+<!-- CONNECT WALLET -->
+<div class="wallet-container">
 
-    <p id="caStatus" class="copy-status" role="status" aria-live="polite"></p>
+  <button type="button" id="connectWallet" class="wallet-btn">
+    ◈ CONNECT WALLET
+  </button>
+
+  <div id="walletInfo" class="wallet-info" hidden>
+    <span id="walletAddress"></span>
+
+    <button type="button" id="copyWallet"
+      class="wallet-action" title="Copy address">⧉</button>
+
+    <button type="button" id="disconnectWallet"
+      class="wallet-action" title="Disconnect">×</button>
+  </div>
+
+  <p id="walletStatus" class="wallet-status"
+    role="status" aria-live="polite"></p>
+
+</div>
 
     <div class="contract-footer">
 
@@ -1007,6 +1018,35 @@ footer a {
 
   transform: scale(0.98);
 
+}
+
+/* CONNECT WALLET BUTTON */
+
+.wallet-container {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wallet-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wallet-btn:hover {
+  filter: brightness(1.08);
+}
+
+.wallet-btn:active {
+  transform: scale(0.98);
 }
 
 .copy-status {
@@ -2229,9 +2269,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
+<script src="script.js"></script>
+
 </body>
-</html>
-    
-  </body>
-  
 </html>
