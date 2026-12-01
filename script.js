@@ -1,4 +1,3 @@
-
 /* =================================
    NEXUSWEB WALLET CONNECTION
 ================================= */
@@ -51,11 +50,31 @@ document.addEventListener("DOMContentLoaded", function () {
         provider = window.phantom.solana;
       } else if (window.solflare?.isSolflare) {
         provider = window.solflare;
+     
       } else {
+        const isMobile =
+          /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        if (isMobile) {
+          walletStatus.textContent = "Opening Phantom wallet...";
+
+          const siteUrl = window.location.href;
+          const siteOrigin = window.location.origin;
+
+          const phantomLink =
+            "https://phantom.com/ul/browse/" +
+            encodeURIComponent(siteUrl) +
+            "?ref=" + encodeURIComponent(siteOrigin);
+
+          window.location.href = phantomLink;
+          return;
+        }
+
         walletStatus.textContent =
           "Please install Phantom or Solflare wallet.";
         return;
       }
+
 
       const response = await provider.connect();
 
