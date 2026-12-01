@@ -63,3 +63,32 @@
   font-size: 12px;
   margin-top: 8px;
 }
+
+
+/* SOLSCAN EXPLORER BUTTON */
+
+.explorer-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.explorer-btn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(100%);
+}
