@@ -1,0 +1,65 @@
+
+/* WALLET INFORMATION */
+
+.wallet-container {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wallet-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wallet-btn:hover {
+  filter: brightness(1.08);
+}
+
+.wallet-btn:active {
+  transform: scale(0.98);
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #080808;
+  border: 1px solid #39ff14;
+  border-radius: 9px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.wallet-info[hidden] {
+  display: none !important;
+}
+
+.wallet-action {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: #222;
+  color: #ffd700;
+  border: 1px solid #555;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wallet-status {
+  min-height: 18px;
+  text-align: center;
+  color: #55d88a;
+  font-size: 12px;
+  margin-top: 8px;
+}
