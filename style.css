@@ -1,6 +1,6 @@
 /* WALLET INFORMATION */
 
-.wallet-container {
+.wallet-connect-section {
   width: 100%;
   margin-top: 12px;
 }
@@ -27,6 +27,36 @@
   transform: scale(0.98);
 }
 
+.wallet-picker {
+  margin-top: 12px;
+  padding: 15px;
+  background: #111;
+  border: 1px solid #555;
+  border-radius: 9px;
+}
+
+.wallet-picker h3 {
+  color: #ffd700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.wallet-picker button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #252525;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.wallet-picker button:hover {
+  border-color: #ffd700;
+}
+
 .wallet-info {
   display: flex;
   align-items: center;
@@ -34,43 +64,57 @@
   gap: 10px;
   margin-top: 12px;
   padding: 12px;
-  background: #080808;
-  border: 1px solid #39ff14;
+  background: #111;
+  border: 1px solid #444;
   border-radius: 9px;
   color: white;
   overflow-wrap: anywhere;
 }
 
-.wallet-info[hidden] {
-  display: none !important;
+.wallet-status {
+  min-height: 20px;
+  text-align: center;
+  color: #ccc;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+#walletAddress {
+  color: #55d88a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .wallet-action {
   flex-shrink: 0;
-  padding: 8px 12px;
-  background: #222;
-  color: #ffd700;
-  border: 1px solid #555;
-  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  background: #292929;
+  color: white;
+  border: 1px solid #666;
+  border-radius: 7px;
   cursor: pointer;
 }
 
-.wallet-status {
-  min-height: 18px;
-  text-align: center;
-  color: #55d88a;
-  font-size: 12px;
-  margin-top: 8px;
+.wallet-action:hover {
+  border-color: #ffd700;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+  display: none !important;
 }
 
 /* SOLSCAN EXPLORER BUTTON */
+
 .explorer-btn {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+  margin-top: 12px;
   padding: 15px;
-  margin-top: 10px;
   background: linear-gradient(135deg, #ffdf00, #d6a900);
   color: #080808;
   border: none;
@@ -79,14 +123,13 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-decoration: none;
-  cursor: pointer;
-  transition: 0.2s ease;
+  cursor: not-allowed;
+  opacity: 1;
 }
 
-.explorer-btn:hover {
-  filter: brightness(1.08);
-}
-
-.explorer-btn:active {
-  transform: scale(0.98);
+.explorer-btn:disabled {
+  opacity: 1;
+  filter: none;
+  cursor: not-allowed;
+  transform: none;
 }

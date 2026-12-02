@@ -1,16 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>HTML, CSS, JavaScript</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
-<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -833,49 +822,53 @@ footer a {
   ▢ COPY CONTRACT ADDRESS
 </button>
 
-<a
-  id="solscanButton"
-  class="explorer-btn disabled"
-  href="#"
-  aria-disabled="true"
-  tabindex="-1">
-  ↗ EXPLORER (COMING SOON)
-</a>
-
 <p id="caStatus" class="copy-status" role="status" aria-live="polite"></p>
 
 <!-- CONNECT WALLET -->
-<div class="wallet-container">
+<div class="wallet-connect-section">
 
-  <button type="button" id="connectWallet" class="wallet-btn">
+  <button type="button" id="connectWalletBtn" class="wallet-btn">
     ◈ CONNECT WALLET
   </button>
+
+  <div id="walletPicker" class="wallet-picker" hidden>
+    <h3>SELECT YOUR WALLET</h3>
+    <div id="walletList"></div>
+  </div>
+
+  <p id="walletStatus" class="wallet-status"
+     role="status" aria-live="polite">
+    Not connected
+  </p>
 
   <div id="walletInfo" class="wallet-info" hidden>
     <span id="walletAddress"></span>
 
     <button type="button" id="copyWallet"
-      class="wallet-action" title="Copy address">⧉</button>
-
-    <button type="button" id="disconnectWallet"
-      class="wallet-action" title="Disconnect">×</button>
+      class="wallet-action" title="Copy address">
+      ⧉
+    </button>
   </div>
 
-  <p id="walletStatus" class="wallet-status"
-    role="status" aria-live="polite"></p>
+  <button type="button" id="disconnectWalletBtn"
+    class="wallet-action" hidden>
+    DISCONNECT WALLET
+  </button>
 
 </div>
 
-    <div class="contract-footer">
+<!-- VIEW ON SOLSCAN BUTTON -->
 
-      <span>NETWORK</span>
+<button type="button" class="explorer-btn" disabled>
+  ↗ SOLSCAN — COMING SOON
+</button>
 
-      <strong>Solana</strong>
+<div class="contract-footer">
+  <span>NETWORK</span>
+  <strong>Solana</strong>
+</div>
 
-    </div>
-
-  </div>
-
+</div>
 </section>
 
 <style>
@@ -1038,35 +1031,6 @@ footer a {
 
   transform: scale(0.98);
 
-}
-
-/* CONNECT WALLET BUTTON */
-
-.wallet-container {
-  width: 100%;
-  margin-top: 0px;
-}
-
-.wallet-btn {
-  width: 100%;
-  padding: 15px;
-  background: linear-gradient(135deg, #ffdf00, #d6a900);
-  color: #080808;
-  border: none;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.7px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.wallet-btn:hover {
-  filter: brightness(1.08);
-}
-
-.wallet-btn:active {
-  transform: scale(0.98);
 }
 
 .copy-status {
@@ -1848,7 +1812,6 @@ document.addEventListener("DOMContentLoaded", function() {
      FAQ ACCORDION
   ================================= */
 
-
   document.querySelectorAll(".faq-question").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -2289,9 +2252,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<script src="script.js"></script>
-    <script  src="./script.js"></script>
-
-  </body>
-  
+<script type="module" src="script.js"></script>
+</body>
 </html>
