@@ -172,7 +172,7 @@
 }
 
 .trade-menu[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .trade-menu a {
