@@ -461,3 +461,39 @@ document.addEventListener("DOMContentLoaded", async () => {
   refreshWallets();
 
 });
+
+// =========================================
+// NEXUS TRADE MENU
+// =========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("tradeToggle");
+    const menu = document.getElementById("tradeMenu");
+
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+        const isOpen = !menu.hidden;
+
+        menu.hidden = isOpen;
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".trade-dropdown")) {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // Close menu with Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+
+});

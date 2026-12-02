@@ -133,3 +133,70 @@
   cursor: not-allowed;
   transform: none;
 }
+
+/* NEXUS TRADE DROPDOWN */
+
+.trade-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trade-toggle {
+  width: 100%;
+  min-width: 190px;
+  min-height: 48px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #ffd700, #d6a900);
+  color: #000;
+  border: 1px solid #ffd700;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.trade-toggle span {
+  margin-left: 5px;
+}
+
+.trade-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  padding: 9px;
+  background: #111;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.7);
+  z-index: 2000;
+}
+
+.trade-menu[hidden] {
+  display: none !important;
+}
+
+.trade-menu a {
+  display: block;
+  padding: 13px;
+  margin: 4px 0;
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 7px;
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  transition: .2s;
+  text-decoration: none;
+}
+
+.trade-menu a:hover {
+  background: #ffd700;
+  color: #000;
+  border-color: #ffd700;
+}
+
+.trade-toggle:focus-visible,
+.trade-menu a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
