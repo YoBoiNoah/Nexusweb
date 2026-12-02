@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Find wallet HTML elements
   const connectButton = document.getElementById("connectWallet");
   const walletInfo = document.getElementById("walletInfo");
   const walletAddress = document.getElementById("walletAddress");
@@ -12,7 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
     !walletInfo ||
     !walletAddress ||
     !copyButton ||
-    !disconnectButton
+    !disconnectButton ||
+    !walletStatus
   ) {
     console.error("Wallet HTML elements could not be found.");
     return;
@@ -20,12 +22,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let connectedProvider = null;
 
+  // Detect Phantom first, then Solflare
   function getWalletProvider() {
-    // Prefer Phantom when both wallets are installed.
     const phantom = window.phantom?.solana;
 
     if (phantom?.isPhantom) {
       return phantom;
+    }
+
+    // Compatibility fallback for Phantom
+    if (window.solana?.isPhantom) {
+      return window.solana;
     }
 
     const solflare = window.solflare;
@@ -38,8 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function showStatus(message, isError = false) {
-    if (!walletStatus) return;
-
     walletStatus.textContent = message;
     walletStatus.style.color = isError ? "#ff7777" : "#55d88a";
   }
@@ -63,22 +68,21 @@ document.addEventListener("DOMContentLoaded", function () {
     showStatus(message);
   }
 
+  // Connect wallet
   connectButton.addEventListener("click", async function () {
     const provider = getWalletProvider();
 
     if (!provider) {
-      showStatus("Install Phantom or Solflare to connect.", true);
-
-      alert(
-        "No supported wallet was detected. Please install Phantom or Solflare, then refresh this page."
+      showStatus(
+        "Phantom was not detected. Open this website inside Phantom's browser.",
+        true
       );
 
-      window.open("https://phantom.com/download", "_blank", "noopener");
       return;
     }
 
     try {
-      showStatus("Connecting to wallet...");
+      showStatus("Connecting to Phantom...");
 
       const response = await provider.connect();
 
@@ -98,8 +102,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Copy wallet address
   copyButton.addEventListener("click", async function () {
-    if (!connectedProvider?.publicKey) return;
+    if (!connectedProvider?.publicKey) {
+      showStatus("No wallet is connected.", true);
+      return;
+    }
 
     const address = connectedProvider.publicKey.toString();
 
@@ -115,10 +123,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     } catch (error) {
       console.error("Copy failed:", error);
-      showStatus("Could not copy address. Please copy it manually.", true);
+      showStatus("Copy failed. Please copy the address manually.", true);
     }
   });
 
+  // Disconnect wallet
   disconnectButton.addEventListener("click", async function () {
     try {
       if (connectedProvider) {
@@ -131,6 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
     hideWallet();
   });
 
+  // Detect account changes
   function handleAccountChange(publicKey) {
     if (publicKey) {
       showWallet(publicKey.toString());
@@ -139,30 +149,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Listen for wallet account changes.
-  function listenForWalletChanges(provider) {
-    if (provider && typeof provider.on === "function") {
-      provider.on("accountChanged", handleAccountChange);
+  // Listen for wallet events
+  function registerWalletEvents(provider) {
+    if (!provider || typeof provider.on !== "function") {
+      return;
     }
+
+    provider.on("accountChanged", handleAccountChange);
+
+    provider.on("disconnect", function () {
+      hideWallet("Wallet disconnected.");
+    });
   }
 
-  // Listen for wallet disconnection.
-  function listenForDisconnect(provider) {
-    if (provider && typeof provider.on === "function") {
-      provider.on("disconnect", function () {
-        hideWallet("Wallet disconnected.");
-      });
-    }
-  }
-
-  // Register listeners for installed wallets.
-  const phantom = window.phantom?.solana;
+  // Register events for available wallets
+  const phantom = window.phantom?.solana || window.solana;
   const solflare = window.solflare;
 
-  [phantom, solflare].forEach(function (provider) {
-    if (provider) {
-      listenForWalletChanges(provider);
-      listenForDisconnect(provider);
-    }
-  });
+  if (phantom?.isPhantom) {
+    registerWalletEvents(phantom);
+  }
+
+  if (solflare?.isSolflare) {
+    registerWalletEvents(solflare);
+  }
+
+  console.log("Nexusweb wallet script loaded successfully.");
 });
