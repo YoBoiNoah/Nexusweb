@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #080b12;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 25px;
+    }
+    .admin-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+    .admin-card {
+      background: #141b29;
+      border: 1px solid #26344b;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 15px;
+    }
+    .stat-number {
+      font-size: 30px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #26344b;
+      text-align: left;
+      word-break: break-word;
+    }
+    .status {
+      color: #9ca3af;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+<div class="admin-container">
+
+  <h1>NEXUS Admin Dashboard</h1>
+  <p class="status" id="status">Initializing...</p>
+
+  <div class="admin-card" id="loginCard">
+    <h2>Admin Login</h2>
+    <input id="email" type="email" placeholder="Admin email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginButton">Sign In</button>
+  </div>
+
+  <div id="dashboard" hidden>
+    <button id="logoutButton">Log Out</button>
+    <button id="refreshButton">Refresh Data</button>
+
+    <div class="stats">
+      <div class="admin-card">
+        Total Wallets
+        <div class="stat-number" id="walletCount">0</div>
+      </div>
+      <div class="admin-card">
+        Total Sessions
+        <div class="stat-number" id="sessionCount">0</div>
+      </div>
+      <div class="admin-card">
+        Active Sessions
+        <div class="stat-number" id="activeCount">0</div>
+      </div>
+      <div class="admin-card">
+        Total Events
+        <div class="stat-number" id="eventCount">0</div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Wallets</h2>
+      <div id="wallets"></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Recent Wallet Events</h2>
+      <div id="events"></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Wallet Sessions</h2>
+      <div id="sessions"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+  'https://vwxsgyazfydcqehttfbo.supabase.co',
+  'sb_publishable_37K77XLpuoUU3FmF9YgoSA_m5BYJjZp'
+);
+
+const $ = id => document.getElementById(id);
+
+function message(text) {
+  $('status').textContent = text;
+}
+
+async function loadDashboard() {
+  message('Loading NEXUS data...');
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    $('dashboard').hidden = true;
+    $('loginCard').hidden = false;
+    message('Please sign in.');
+    return;
+  }
+
+  const { data: admin, error: adminError } =
+    await supabase.rpc('is_nexus_admin');
+
+  if (adminError || !admin) {
+    $('dashboard').hidden = true;
+    message('Access denied. This account is not a NEXUS admin.');
+    return;
+  }
+
+  $('loginCard').hidden = true;
+  $('dashboard').hidden = false;
+
+  const [wallets, sessions, events] = await Promise.all([
+    supabase.from('nexus_wallets').select('*'),
+    supabase.from('nexus_wallet_sessions').select('*'),
+    supabase.from('nexus_wallet_events')
+      .select('*')
+      .order('created at', {ascending:false})
+      .limit(50)
+  ]);
+
+  if (wallets.error || sessions.error || events.error) {
+    message('Database error: ' +
+      [wallets.error, sessions.error, events.error]
+      .filter(Boolean).map(e => e.message).join(' | '));
+    return;
+  }
+
+  $('walletCount').textContent = wallets.data.length;
+  $('sessionCount').textContent = sessions.data.length;
+  $('activeCount').textContent =
+    sessions.data.filter(s => !s['disconnected at']).length;
+  $('eventCount').textContent = events.data.length;
+
+  renderTable('wallets', wallets.data);
+  renderTable('sessions', sessions.data);
+  renderTable('events', events.data);
+
+  message('NEXUS dashboard loaded.');
+}
+
+function renderTable(id, rows) {
+  const container = $(id);
+  container.replaceChildren();
+
+  if (!rows.length) {
+    container.textContent = 'No records yet.';
+    return;
+  }
+
+  const table = document.createElement('table');
+  const columns = Object.keys(rows[0]);
+  const header = document.createElement('tr');
+
+  columns.forEach(column => {
+    const th = document.createElement('th');
+    th.textContent = column;
+    header.appendChild(th);
+  });
+
+  table.appendChild(header);
+
+  rows.forEach(row => {
+    const tr = document.createElement('tr');
+    columns.forEach(column => {
+      const td = document.createElement('td');
+      td.textContent = row[column] ?? '';
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+
+  container.appendChild(table);
+}
+
+$('loginButton').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $('email').value,
+    password: $('password').value
+  });
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  await loadDashboard();
+});
+
+$('logoutButton').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  location.reload();
+});
+
+$('refreshButton').addEventListener('click', loadDashboard);
+
+supabase.auth.onAuthStateChange(() => {
+  loadDashboard();
+});
+
+loadDashboard();
+</script>
+</body>
+</html>
