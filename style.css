@@ -1,3 +1,34 @@
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+  max-width: 100%;
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.social-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 /* HIDDEN ELEMENTS */
 
 [hidden] {
@@ -186,4 +217,23 @@
   height: 100%;
   object-fit: contain;
   border-radius: 9px;
+}
+
+/* NEXUS WEB ROADMAP */
+
+.roadmap-card ul {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.9;
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+
+.roadmap-card li {
+  padding-left: 3px;
+  margin-bottom: 7px;
+}
+
+.roadmap-card li::marker {
+  color: var(--gold);
 }
