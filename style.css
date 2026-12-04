@@ -1,13 +1,19 @@
-/* WALLET INFORMATION */
+/* HIDDEN ELEMENTS */
 
-.wallet-connect-section {
-  width: 100%;
-  margin-top: 12px;
+[hidden] {
+  display: none !important;
 }
 
-.wallet-btn {
+/* BUY NEXUS COIN BUTTON */
+
+.buy-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
+  margin-top: 12px;
   padding: 15px;
+  box-sizing: border-box;
   background: linear-gradient(135deg, #ffdf00, #d6a900);
   color: #080808;
   border: none;
@@ -15,95 +21,9 @@
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.7px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.wallet-btn:hover {
-  filter: brightness(1.08);
-}
-
-.wallet-btn:active {
-  transform: scale(0.98);
-}
-
-.wallet-picker {
-  margin-top: 12px;
-  padding: 15px;
-  background: #111;
-  border: 1px solid #555;
-  border-radius: 9px;
-}
-
-.wallet-picker h3 {
-  color: #ffd700;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.wallet-picker button {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  background: #252525;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.wallet-picker button:hover {
-  border-color: #ffd700;
-}
-
-.wallet-info {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-  padding: 12px;
-  background: #111;
-  border: 1px solid #444;
-  border-radius: 9px;
-  color: white;
-  overflow-wrap: anywhere;
-}
-
-.wallet-status {
-  min-height: 20px;
   text-align: center;
-  color: #ccc;
-  font-size: 12px;
-  margin: 12px 0;
-}
-
-#walletAddress {
-  color: #55d88a;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.wallet-action {
-  flex-shrink: 0;
-  padding: 10px 14px;
-  margin-top: 8px;
-  background: #292929;
-  color: white;
-  border: 1px solid #666;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.wallet-action:hover {
-  border-color: #ffd700;
-}
-
-/* HIDDEN ELEMENTS */
-
-[hidden] {
-  display: none !important;
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 /* SOLSCAN EXPLORER BUTTON */
@@ -132,4 +52,138 @@
   filter: none;
   cursor: not-allowed;
   transform: none;
+}
+
+/* NEXUS TRADE DROPDOWN */
+
+.trade-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trade-toggle {
+  width: 100%;
+  min-width: 190px;
+  min-height: 48px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #ffd700, #d6a900);
+  color: #000;
+  border: 1px solid #ffd700;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.trade-toggle span {
+  margin-left: 5px;
+}
+
+.trade-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  padding: 9px;
+  background: #111;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.7);
+  z-index: 2000;
+}
+
+.trade-menu[hidden] {
+  display: none;
+}
+
+.trade-menu a {
+  display: block;
+  padding: 13px;
+  margin: 4px 0;
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 7px;
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  transition: .2s;
+  text-decoration: none;
+}
+
+.trade-menu a:hover {
+  background: #ffd700;
+  color: #000;
+  border-color: #ffd700;
+}
+
+.trade-toggle:focus-visible,
+.trade-menu a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* NEXUS WEB VISION CARDS */
+
+.vision-section {
+  padding: 40px 0;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.vision-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: 0.25s ease;
+}
+
+.vision-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffd700;
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.17);
+}
+
+.vision-card h3 {
+  color: #ffd700;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.vision-card p {
+  color: #ddd;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.vision-video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080808;
+  border: 1px solid #444;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VIDEO DISPLAY */
+
+.vision-video-placeholder video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
 }
