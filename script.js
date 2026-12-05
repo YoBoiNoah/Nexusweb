@@ -462,66 +462,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
-/* =========================================
-   NEXUS TRADE & BUY BUTTONS
-   BOTH BUTTONS OPEN THE SAME MENU
-========================================= */
+// =========================================
+// NEXUS TRADE MENU
+// =========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const tradeToggle = document.getElementById("tradeToggle");
-    const buyToggle = document.getElementById("buyNexusToggle");
+    const toggle = document.getElementById("tradeToggle");
     const menu = document.getElementById("tradeMenu");
 
-    if (!menu) return;
+    if (!toggle || !menu) return;
 
-    const toggles = [tradeToggle, buyToggle].filter(Boolean);
+    toggle.addEventListener("click", function () {
+        const isOpen = !menu.hidden;
 
-    function closeMenu() {
-        menu.hidden = true;
-
-        toggles.forEach(toggle => {
-            toggle.setAttribute("aria-expanded", "false");
-        });
-    }
-
-    toggles.forEach(toggle => {
-
-        toggle.addEventListener("click", function (event) {
-            event.stopPropagation();
-
-            const shouldOpen = menu.hidden;
-
-            closeMenu();
-
-            if (shouldOpen) {
-                menu.hidden = false;
-
-                toggles.forEach(button => {
-                    button.setAttribute("aria-expanded", "true");
-                });
-            }
-        });
-
+        menu.hidden = isOpen;
+        toggle.setAttribute("aria-expanded", String(!isOpen));
     });
 
-    // CLOSE WHEN CLICKING OUTSIDE
+    // Close menu when clicking outside
     document.addEventListener("click", function (event) {
-
-        const clickedToggle = toggles.some(toggle =>
-            toggle.contains(event.target)
-        );
-
-        if (!clickedToggle && !menu.contains(event.target)) {
-            closeMenu();
+        if (!event.target.closest(".trade-dropdown")) {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
         }
-
     });
 
-    // CLOSE WITH ESCAPE
+    // Close menu with Escape key
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
-            closeMenu();
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
         }
     });
 
