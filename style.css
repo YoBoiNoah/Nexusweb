@@ -1,103 +1,32 @@
-/* WALLET INFORMATION */
-
-.wallet-connect-section {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.wallet-btn {
-  width: 100%;
-  padding: 15px;
-  background: linear-gradient(135deg, #ffdf00, #d6a900);
-  color: #080808;
-  border: none;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.7px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.wallet-btn:hover {
-  filter: brightness(1.08);
-}
-
-.wallet-btn:active {
-  transform: scale(0.98);
-}
-
-.wallet-picker {
-  margin-top: 12px;
-  padding: 15px;
-  background: #111;
-  border: 1px solid #555;
-  border-radius: 9px;
-}
-
-.wallet-picker h3 {
-  color: #ffd700;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.wallet-picker button {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  background: #252525;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.wallet-picker button:hover {
-  border-color: #ffd700;
-}
-
-.wallet-info {
+.hero-buttons {
   display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-action-group {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  margin-top: 12px;
-  padding: 12px;
-  background: #111;
-  border: 1px solid #444;
-  border-radius: 9px;
-  color: white;
-  overflow-wrap: anywhere;
+  width: 280px;
+  max-width: 100%;
 }
 
-.wallet-status {
-  min-height: 20px;
-  text-align: center;
-  color: #ccc;
-  font-size: 12px;
-  margin: 12px 0;
+.social-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
 }
 
-#walletAddress {
-  color: #55d88a;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.wallet-action {
-  flex-shrink: 0;
-  padding: 10px 14px;
-  margin-top: 8px;
-  background: #292929;
-  color: white;
-  border: 1px solid #666;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.wallet-action:hover {
-  border-color: #ffd700;
+.social-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 5px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 /* HIDDEN ELEMENTS */
@@ -124,7 +53,7 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-align: center;
-  cursor: pointer;
+  cursor: not-allowed;
   opacity: 1;
 }
 
@@ -145,7 +74,7 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-decoration: none;
-  cursor: pointer;
+  cursor: not-allowed;
   opacity: 1;
 }
 
@@ -221,4 +150,90 @@
 .trade-menu a:focus-visible {
   outline: 2px solid white;
   outline-offset: 3px;
+}
+
+/* NEXUS WEB VISION CARDS */
+
+.vision-section {
+  padding: 40px 0;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.vision-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: 0.25s ease;
+}
+
+.vision-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffd700;
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.17);
+}
+
+.vision-card h3 {
+  color: #ffd700;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.vision-card p {
+  color: #ddd;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.vision-video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080808;
+  border: 1px solid #444;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VIDEO DISPLAY */
+
+.vision-video-placeholder video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+/* NEXUS WEB ROADMAP */
+
+.roadmap-card ul {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.9;
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+
+.roadmap-card li {
+  padding-left: 3px;
+  margin-bottom: 7px;
+}
+
+.roadmap-card li::marker {
+  color: var(--gold);
 }

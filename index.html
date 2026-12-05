@@ -824,35 +824,17 @@ footer a {
 
 <p id="caStatus" class="copy-status" role="status" aria-live="polite"></p>
 
-<a
-  href="https://pump.fun/coin/9CJitU1qjFAZwgELvKWnEqv6MYvhMnvtEtbEMvDzBPKw"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="buy-btn"
->
-  BUY $NWEB ↗
-</a>
+<!-- BUY NEXUS COIN BUTTON -->
+
+<button type="button" class="copy-ca-btn buy-btn" disabled>
+  BUY $NWEB (LAUNCHING SOON)
+</button>
 
 <!-- VIEW ON SOLSCAN BUTTON -->
 
-<a
-  href="https://solscan.io/token/9CJitU1qjFAZwgELvKWnEqv6MYvhMnvtEtbEMvDzBPKw"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="explorer-btn"
->
-  ↗ VIEW ON SOLSCAN
-</a>
-
-<div class="contract-footer">
-  <span>NETWORK</span>
-  <strong>Solana</strong>
-</div>
-
-</div>
-</section>
-
-<style>
+<button type="button" class="explorer-btn" disabled>
+  ↗ SOLSCAN — COMING SOON
+</button>
 
 <div class="contract-footer">
   <span>NETWORK</span>
@@ -1208,59 +1190,22 @@ footer a {
 
 </script>
 
-<div class="hero-buttons">
+ <div class="hero-buttons">
+ <div class="trade-dropdown">
+  <button type="button" class="btn trade-toggle" id="tradeToggle"
+    aria-expanded="false" aria-controls="tradeMenu">
+    TRADE NEXUS <span>▾</span>
+  </button>
 
-  <div class="trade-dropdown">
-
-    <button
-      type="button"
-      class="btn trade-toggle"
-      id="tradeToggle"
-      aria-expanded="false"
-      aria-controls="tradeMenu">
-      TRADE NEXUS <span>▾</span>
-    </button>
-
-    <div class="trade-menu" id="tradeMenu" hidden>
-
-      <!-- FOMO -->
-      <a href="https://fomo.family/tokens/solana/YOUR_SOLANA_ADDRESS"
-         target="_blank" rel="noopener noreferrer">
-        FOMO ↗
-      </a>
-
-      <!-- AXIOM -->
-      <a href="https://axiom.trade/meme/YOUR_SOLANA_ADDRESS"
-         target="_blank" rel="noopener noreferrer">
-        AXIOM ↗
-      </a>
-
-      <!-- PHOTON -->
-      <a href="https://photon-sol.tinyastro.io/en/lp/YOUR_SOLANA_ADDRESS"
-         target="_blank" rel="noopener noreferrer">
-        PHOTON ↗
-      </a>
-
-      <!-- PUMP.FUN -->
-      <a href="https://pump.fun/coin/YOUR_SOLANA_ADDRESS"
-         target="_blank" rel="noopener noreferrer">
-        PUMP.FUN ↗
-      </a>
-
-     <!-- PHANTOM -->
-<a href="https://phantom.com/tokens/solana/YOUR_SOLANA_ADDRESS"
-   target="_blank" rel="noopener noreferrer">
-  PHANTOM ↗
-</a>
-
-     <!-- GEMPUMP -->
-<a href="https://www.gempump.io/en/address"
-   target="_blank" rel="noopener noreferrer">
-  GEMPUMP ↗
-</a>
-
-    </div>
+  <div class="trade-menu" id="tradeMenu" hidden>
+    <a href="https://fomo.family/" target="_blank" rel="noopener noreferrer">FOMO ↗</a>
+    <a href="https://axiom.trade/" target="_blank" rel="noopener noreferrer">AXIOM ↗</a>
+    <a href="https://photon-sol.tinyastro.io/" target="_blank" rel="noopener noreferrer">PHOTON ↗</a>
+    <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">PUMP.FUN ↗</a>
+    <a href="https://phantom.com/" target="_blank" rel="noopener noreferrer">PHANTOM ↗</a>
+    <a href="https://www.gempump.io/en" target="_blank" rel="noopener noreferrer">GEMPUMP ↗</a>
   </div>
+</div>
 
 <div class="hero-action-group">
 
@@ -2417,3 +2362,49 @@ const submitButton = document.getElementById("submit-button");
         destination: target.href
       });
     }
+
+  });
+
+  /* =================================
+     SCROLL DEPTH TRACKING
+  ================================= */
+
+  const trackedDepths = new Set();
+
+  window.addEventListener("scroll", function() {
+
+    const documentHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    if (documentHeight <= 0) return;
+
+    const percent = Math.round(
+      (window.scrollY / documentHeight) * 100
+    );
+
+    [25, 50, 75, 100].forEach(function(depth) {
+
+      if (percent >= depth && !trackedDepths.has(depth)) {
+        trackedDepths.add(depth);
+
+        track("scroll_depth", {
+          percent_scrolled: depth
+        });
+      }
+
+    });
+
+  }, { passive: true });
+
+  /* =================================
+     INITIALIZE PRICE
+  ================================= */
+
+  calculatePrice();
+
+});
+</script>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
