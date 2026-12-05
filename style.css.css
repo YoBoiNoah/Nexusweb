@@ -1,0 +1,537 @@
+/* WALLET INFORMATION */
+
+.wallet-connect-section {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wallet-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wallet-btn:hover {
+  filter: brightness(1.08);
+}
+
+.wallet-btn:active {
+  transform: scale(0.98);
+}
+
+.wallet-picker {
+  margin-top: 12px;
+  padding: 15px;
+  background: #111;
+  border: 1px solid #555;
+  border-radius: 9px;
+}
+
+.wallet-picker h3 {
+  color: #ffd700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.wallet-picker button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #252525;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.wallet-picker button:hover {
+  border-color: #ffd700;
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 9px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.wallet-status {
+  min-height: 20px;
+  text-align: center;
+  color: #ccc;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+#walletAddress {
+  color: #55d88a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wallet-action {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+  background: #292929;
+  color: white;
+  border: 1px solid #666;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.wallet-action:hover {
+  border-color: #ffd700;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+  display: none !important;
+}
+
+/* BUY NEXUS COIN BUTTON */
+
+.buy-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-align: center;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* SOLSCAN EXPLORER BUTTON */
+
+.explorer-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffdf00, #d6a900);
+  color: #080808;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.explorer-btn:disabled {
+  opacity: 1;
+  filter: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* NEXUS TRADE DROPDOWN */
+
+.trade-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trade-toggle {
+  width: 100%;
+  min-width: 190px;
+  min-height: 48px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #ffd700, #d6a900);
+  color: #000;
+  border: 1px solid #ffd700;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.trade-toggle span {
+  margin-left: 5px;
+}
+
+.trade-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  padding: 9px;
+  background: #111;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.7);
+  z-index: 2000;
+}
+
+.trade-menu[hidden] {
+  display: none;
+}
+
+.trade-menu a {
+  display: block;
+  padding: 13px;
+  margin: 4px 0;
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 7px;
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  transition: .2s;
+  text-decoration: none;
+}
+
+.trade-menu a:hover {
+  background: #ffd700;
+  color: #000;
+  border-color: #ffd700;
+}
+
+.trade-toggle:focus-visible,
+.trade-menu a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   NEXUS WEB — COMPLETE LAYOUT CORRECTIONS
+========================================= */
+
+/* Keep the website sections full width */
+
+main {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+main > section {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* HERO BUTTON LAYOUT */
+
+.hero-buttons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+
+.hero-action-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 280px !important;
+  max-width: 100% !important;
+}
+
+.hero-action-group > a {
+  width: 100% !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+}
+
+.social-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.social-btn {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  padding: 12px 5px !important;
+  box-sizing: border-box !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+
+/* TRADE BUTTON */
+
+.trade-dropdown {
+  position: relative !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+.trade-toggle {
+  min-height: 48px !important;
+}
+
+/* DISABLED BUY AND SOLSCAN BUTTONS */
+
+.buy-btn:disabled,
+.explorer-btn:disabled {
+  opacity: 1 !important;
+  filter: none !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.buy-btn:disabled:hover,
+.explorer-btn:disabled:hover {
+  transform: none !important;
+  filter: none !important;
+}
+
+/* VISION SECTION */
+
+.vision-section {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 40px 0 !important;
+  box-sizing: border-box !important;
+}
+
+.vision-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.vision-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid rgba(255, 215, 0, 0.55) !important;
+  border-radius: 12px !important;
+}
+
+.vision-card h3 {
+  color: #ffd700 !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  margin: 0 0 15px !important;
+  overflow-wrap: break-word !important;
+}
+
+.vision-video-placeholder {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  margin: 0 0 15px !important;
+  background: #000 !important;
+  border: 1px solid #444 !important;
+  border-radius: 9px !important;
+}
+
+.vision-video-placeholder video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
+
+.vision-card p {
+  color: #ddd !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding-top: 5px !important;
+}
+
+/* OUR SERVICES AND OTHER CARD SECTIONS */
+
+#services,
+#portfolio,
+#offers,
+#testimonials,
+#how-it-works {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.card {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .vision-grid,
+  #services .card-grid,
+  #offers .card-grid,
+  #testimonials .card-grid,
+  #how-it-works .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-buttons {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 15px !important;
+  }
+
+  .hero-action-group {
+    width: 280px !important;
+    max-width: 100% !important;
+  }
+
+  .social-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .vision-grid,
+  #services .card-grid,
+  #offers .card-grid,
+  #testimonials .card-grid,
+  #how-it-works .card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .vision-section {
+    padding: 30px 0 !important;
+  }
+
+  .vision-card {
+    padding: 17px !important;
+  }
+
+  .vision-card h3 {
+    font-size: 17px !important;
+  }
+
+  .vision-video-placeholder {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+@media (max-width: 600px) {
+  .hero-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .hero-action-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+
+  .hero-action-group > .btn {
+    width: 100% !important;
+  }
+
+  .social-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .social-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+
+  .vision-grid,
+  .card-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+
+  .vision-card,
+  .card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .vision-video-placeholder {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+  }
+
+  .vision-video-placeholder video {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
