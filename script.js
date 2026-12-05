@@ -462,37 +462,66 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
-// =========================================
-// NEXUS TRADE MENU
-// =========================================
+/* =========================================
+   NEXUS TRADE & BUY BUTTONS
+   BOTH BUTTONS OPEN THE SAME MENU
+========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const toggle = document.getElementById("tradeToggle");
+    const tradeToggle = document.getElementById("tradeToggle");
+    const buyToggle = document.getElementById("buyNexusToggle");
     const menu = document.getElementById("tradeMenu");
 
-    if (!toggle || !menu) return;
+    if (!menu) return;
 
-    toggle.addEventListener("click", function () {
-        const isOpen = !menu.hidden;
+    const toggles = [tradeToggle, buyToggle].filter(Boolean);
 
-        menu.hidden = isOpen;
-        toggle.setAttribute("aria-expanded", String(!isOpen));
-    });
+    function closeMenu() {
+        menu.hidden = true;
 
-    // Close menu when clicking outside
-    document.addEventListener("click", function (event) {
-        if (!event.target.closest(".trade-dropdown")) {
-            menu.hidden = true;
+        toggles.forEach(toggle => {
             toggle.setAttribute("aria-expanded", "false");
-        }
+        });
+    }
+
+    toggles.forEach(toggle => {
+
+        toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const shouldOpen = menu.hidden;
+
+            closeMenu();
+
+            if (shouldOpen) {
+                menu.hidden = false;
+
+                toggles.forEach(button => {
+                    button.setAttribute("aria-expanded", "true");
+                });
+            }
+        });
+
     });
 
-    // Close menu with Escape key
+    // CLOSE WHEN CLICKING OUTSIDE
+    document.addEventListener("click", function (event) {
+
+        const clickedToggle = toggles.some(toggle =>
+            toggle.contains(event.target)
+        );
+
+        if (!clickedToggle && !menu.contains(event.target)) {
+            closeMenu();
+        }
+
+    });
+
+    // CLOSE WITH ESCAPE
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
-            menu.hidden = true;
-            toggle.setAttribute("aria-expanded", "false");
+            closeMenu();
         }
     });
 

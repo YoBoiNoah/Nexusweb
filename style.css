@@ -53,7 +53,7 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-align: center;
-  cursor: not-allowed;
+  cursor: pointer;
   opacity: 1;
 }
 
@@ -74,18 +74,14 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-decoration: none;
-  cursor: not-allowed;
+  cursor: pointer;
   opacity: 1;
 }
 
-.explorer-btn:disabled {
-  opacity: 1;
-  filter: none;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* NEXUS TRADE DROPDOWN */
+/* =========================================
+   NEXUS TRADE DROPDOWN
+   BUY $NWEB + TRADE NEXUS
+========================================= */
 
 .trade-dropdown {
   position: relative;
@@ -114,6 +110,8 @@
   left: 50%;
   transform: translateX(-50%);
   width: 230px;
+  max-width: calc(100vw - 30px);
+  box-sizing: border-box;
   padding: 9px;
   background: #111;
   border: 1px solid #ffd700;
@@ -123,7 +121,7 @@
 }
 
 .trade-menu[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .trade-menu a {
