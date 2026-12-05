@@ -1,33 +1,17 @@
-/* =========================================
-   NEXUS HERO BUTTON LAYOUT
-========================================= */
-
 .hero-buttons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  width: 100%;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .hero-action-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.hero-action-group > .btn-outline {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 190px;
-  margin: 0 auto;
+  width: 280px;
+  max-width: 100%;
 }
 
 .social-buttons {
@@ -35,13 +19,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
-  margin: 0 auto;
 }
 
 .social-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
   min-width: 0;
   padding: 12px 5px;
@@ -49,17 +29,13 @@
   white-space: nowrap;
 }
 
-/* =========================================
-   HIDDEN ELEMENTS
-========================================= */
+/* HIDDEN ELEMENTS */
 
 [hidden] {
   display: none !important;
 }
 
-/* =========================================
-   BUY NEXUS COIN BUTTON
-========================================= */
+/* BUY NEXUS COIN BUTTON */
 
 .buy-btn {
   display: flex;
@@ -67,7 +43,6 @@
   align-items: center;
   width: 100%;
   margin-top: 12px;
-  margin-bottom: 12px;
   padding: 15px;
   box-sizing: border-box;
   background: linear-gradient(135deg, #ffdf00, #d6a900);
@@ -78,13 +53,11 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-align: center;
-  cursor: pointer;
+  cursor: not-allowed;
   opacity: 1;
 }
 
-/* =========================================
-   SOLSCAN EXPLORER BUTTON
-========================================= */
+/* SOLSCAN EXPLORER BUTTON */
 
 .explorer-btn {
   display: flex;
@@ -93,7 +66,6 @@
   width: 100%;
   margin-top: 12px;
   padding: 15px;
-  box-sizing: border-box;
   background: linear-gradient(135deg, #ffdf00, #d6a900);
   color: #080808;
   border: none;
@@ -102,31 +74,25 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-decoration: none;
-  cursor: pointer;
+  cursor: not-allowed;
   opacity: 1;
 }
 
 .explorer-btn:disabled {
+  opacity: 1;
+  filter: none;
   cursor: not-allowed;
-  opacity: 0.85;
+  transform: none;
 }
 
-/* =========================================
-   NEXUS TRADE DROPDOWN
-   BUY $NWEB + TRADE NEXUS
-========================================= */
+/* NEXUS TRADE DROPDOWN */
 
 .trade-dropdown {
   position: relative;
   display: inline-block;
-  width: 100%;
-  max-width: 520px;
 }
 
 .trade-toggle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
   min-width: 190px;
   min-height: 48px;
@@ -148,18 +114,16 @@
   left: 50%;
   transform: translateX(-50%);
   width: 230px;
-  max-width: calc(100vw - 30px);
-  box-sizing: border-box;
   padding: 9px;
   background: #111;
   border: 1px solid #ffd700;
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 30px rgba(0,0,0,.7);
   z-index: 2000;
 }
 
 .trade-menu[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .trade-menu a {
@@ -172,7 +136,7 @@
   color: white;
   font-weight: 800;
   text-align: center;
-  transition: 0.2s;
+  transition: .2s;
   text-decoration: none;
 }
 
@@ -188,9 +152,7 @@
   outline-offset: 3px;
 }
 
-/* =========================================
-   NEXUS WEB VISION CARDS
-========================================= */
+/* NEXUS WEB VISION CARDS */
 
 .vision-section {
   padding: 40px 0;
@@ -231,10 +193,6 @@
   flex-grow: 1;
 }
 
-/* =========================================
-   VISION VIDEO DISPLAY
-========================================= */
-
 .vision-video-placeholder {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -245,6 +203,14 @@
   margin-bottom: 15px;
 }
 
+@media (max-width: 768px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VIDEO DISPLAY */
+
 .vision-video-placeholder video {
   display: block;
   width: 100%;
@@ -253,9 +219,7 @@
   border-radius: 9px;
 }
 
-/* =========================================
-   NEXUS WEB ROADMAP
-========================================= */
+/* NEXUS WEB ROADMAP */
 
 .roadmap-card ul {
   color: #ddd;
@@ -272,40 +236,4 @@
 
 .roadmap-card li::marker {
   color: var(--gold);
-}
-
-/* =========================================
-   RESPONSIVE MOBILE LAYOUT
-========================================= */
-
-@media (max-width: 768px) {
-  .hero-buttons,
-  .hero-action-group {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
-  .vision-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 360px) {
-  .social-btn {
-    font-size: 10px;
-    padding: 11px 3px;
-  }
-}
-
-.trade-menu[hidden] {
-    display: none !important;
-}
-
-.trade-menu:not([hidden]) {
-    display: flex !important;
-    flex-direction: column;
-    visibility: visible !important;
-    opacity: 1 !important;
-    z-index: 99999 !important;
 }
