@@ -145,7 +145,7 @@
   font-weight: 900;
   letter-spacing: 0.7px;
   text-decoration: none;
-  cursor: pointer;
+  cursor: not-allowed;
   opacity: 1;
 }
 
