@@ -460,40 +460,85 @@ document.addEventListener("DOMContentLoaded", async () => {
   clearWallet("Not connected.");
   refreshWallets();
 
-});
-
-// =========================================
-// NEXUS TRADE MENU
-// =========================================
+/* =========================================
+   NEXUS TRADE & BUY BUTTONS
+   BOTH BUTTONS OPEN THE SAME MENU
+========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const toggle = document.getElementById("tradeToggle");
+    const tradeToggle = document.getElementById("tradeToggle");
+    const buyToggle = document.getElementById("buyNexusToggle");
     const menu = document.getElementById("tradeMenu");
 
-    if (!toggle || !menu) return;
+    // Check that the dropdown menu exists.
+    if (!menu) {
+        console.error("NexusWeb: Trade menu not found.");
+        return;
+    }
 
-    toggle.addEventListener("click", function () {
-        const isOpen = !menu.hidden;
+    // Both buttons control the same dropdown.
+    const toggles = [tradeToggle, buyToggle].filter(Boolean);
 
-        menu.hidden = isOpen;
-        toggle.setAttribute("aria-expanded", String(!isOpen));
+    if (toggles.length === 0) {
+        console.error("NexusWeb: Buy and Trade buttons not found.");
+        return;
+    }
+
+    // Close the dropdown.
+    function closeMenu() {
+        menu.hidden = true;
+
+        toggles.forEach(button => {
+            button.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    // Open or close the dropdown when either button is clicked.
+    toggles.forEach(button => {
+
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const shouldOpen = menu.hidden;
+
+            closeMenu();
+
+            if (shouldOpen) {
+                menu.hidden = false;
+
+                toggles.forEach(toggle => {
+                    toggle.setAttribute("aria-expanded", "true");
+                });
+            }
+        });
+
     });
 
-    // Close menu when clicking outside
+    // Close when clicking outside the dropdown.
     document.addEventListener("click", function (event) {
-        if (!event.target.closest(".trade-dropdown")) {
-            menu.hidden = true;
-            toggle.setAttribute("aria-expanded", "false");
+
+        const clickedToggle = toggles.some(button =>
+            button.contains(event.target)
+        );
+
+        if (!clickedToggle && !menu.contains(event.target)) {
+            closeMenu();
         }
+
     });
 
-    // Close menu with Escape key
+    // Close when pressing Escape.
     document.addEventListener("keydown", function (event) {
+
         if (event.key === "Escape") {
-            menu.hidden = true;
-            toggle.setAttribute("aria-expanded", "false");
+            closeMenu();
         }
+
     });
+
+    // Start with the dropdown closed.
+    closeMenu();
 
 });
