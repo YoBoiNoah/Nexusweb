@@ -222,3 +222,94 @@
   outline: 2px solid white;
   outline-offset: 3px;
 }
+
+.hero-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.social-buttons .social-btn {
+  flex: 0 1 180px;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* NEXUS WEB VISION SECTION FIX */
+
+.vision-section {
+  width: 100%;
+  text-align: center;
+}
+
+.vision-section h2,
+.vision-section .section-intro {
+  text-align: center;
+  width: 100%;
+}
+
+.vision-section .gold-line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+  justify-items: center;
+  align-items: stretch;
+}
+
+.vision-card {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.vision-card h3 {
+  text-align: center;
+}
+
+.vision-card p {
+  text-align: center;
+}
+
+.vision-video-placeholder,
+.vision-video-placeholder video {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.vision-video-placeholder video {
+  display: block;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .vision-card {
+    max-width: 500px;
+  }
+}
