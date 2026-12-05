@@ -466,32 +466,68 @@ document.addEventListener("DOMContentLoaded", async () => {
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    const tradeToggle = document.getElementById("tradeToggle");
-    const buyToggle = document.getElementById("buyNexusToggle");
+    const buyButton = document.getElementById("buyNexusToggle");
+    const tradeButton = document.getElementById("tradeToggle");
     const menu = document.getElementById("tradeMenu");
 
-    // Check that the dropdown menu exists.
-    if (!menu) {
-        console.error("NexusWeb: Trade menu not found.");
+    if (!buyButton || !tradeButton || !menu) {
+        console.error("Nexus dropdown: missing button or menu.");
         return;
     }
 
-    // Both buttons control the same dropdown.
-    const toggles = [tradeToggle, buyToggle].filter(Boolean);
+    function openMenu() {
+        menu.hidden = false;
 
-    if (toggles.length === 0) {
-        console.error("NexusWeb: Buy and Trade buttons not found.");
-        return;
+        buyButton.setAttribute("aria-expanded", "true");
+        tradeButton.setAttribute("aria-expanded", "true");
+
+        menu.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
     }
 
-    // Close the dropdown.
     function closeMenu() {
         menu.hidden = true;
 
-        toggles.forEach(button => {
-            button.setAttribute("aria-expanded", "false");
-        });
+        buyButton.setAttribute("aria-expanded", "false");
+        tradeButton.setAttribute("aria-expanded", "false");
+    }
+
+    buyButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMenu();
+    });
+
+    tradeButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (menu.hidden) {
+            openMenu();
+        } else {
+            closeMenu();
+        }
+    });
+
+    menu.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+
+    document.addEventListener("click", function () {
+        closeMenu();
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
+
+    closeMenu();
+});
+
     }
 
     // Open or close the dropdown when either button is clicked.
