@@ -249,21 +249,20 @@
   white-space: nowrap;
 }
 
-/* THE BIGGER PICTURE */
+/* BIGGER PICTURE - ONE LARGE ROADMAP-STYLE CARD */
 
 .bigger-picture-section {
-  padding: 45px 0;
+  width: 100%;
+  padding: 40px 0;
 }
 
 .bigger-picture-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 40px;
-  background: #050505;
-  border: 1.5px solid #b89b00;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  max-width: none;
+  margin: 0;
+  text-align: left;
 }
 
 .bigger-picture-label {
@@ -279,50 +278,34 @@
 .bigger-picture-card h2 {
   color: #ffd700;
   text-align: center;
-  font-size: clamp(25px, 4vw, 34px);
+}
+
+.bigger-picture-card > .gold-line {
+  margin: 12px auto 22px;
+}
+
+.bigger-picture-card h3 {
+  color: #ffd700;
   margin-bottom: 15px;
 }
 
-.bigger-picture-card > h3 {
-  color: #ffd700;
-  text-align: left;
-  font-size: 22px;
-  margin: 30px 0 20px;
-}
-
-.bigger-picture-card > p {
+.bigger-picture-card p {
   color: #eee;
-  font-size: 16px;
-  line-height: 1.9;
-  margin: 18px 0;
+  line-height: 1.7;
+  margin-bottom: 15px;
 }
 
 .bigger-picture-ending {
-  margin-top: 30px;
-  padding: 25px 18px;
+  margin-top: 15px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.55);
   text-align: center;
-  background: #080808;
-  border: 1px solid rgba(255, 215, 0, 0.45);
-  border-radius: 15px;
-}
-
-.bigger-picture-ending h3 {
-  color: #ffd700;
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.bigger-picture-ending p {
-  color: white;
-  line-height: 1.8;
-  font-size: 16px;
 }
 
 .bigger-picture-ending strong {
   display: block;
   color: #ffd700;
-  font-size: 14px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 @media (max-width: 768px) {
@@ -331,20 +314,10 @@
   }
 
   .bigger-picture-card {
-    padding: 28px 22px;
-    border-radius: 18px;
+    padding: 22px;
   }
 
-  .bigger-picture-card > p {
+  .bigger-picture-card p {
     font-size: 15px;
-    line-height: 1.85;
-  }
-
-  .bigger-picture-card > h3 {
-    font-size: 19px;
-  }
-
-  .bigger-picture-ending h3 {
-    font-size: 19px;
   }
 }
