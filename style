@@ -249,12 +249,16 @@
   white-space: nowrap;
 }
 
-/* BIGGER PICTURE - ONE LARGE ROADMAP-STYLE CARD */
+/* =====================================
+   BIGGER PICTURE SECTION
+   ===================================== */
 
 .bigger-picture-section {
   width: 100%;
   padding: 40px 0;
 }
+
+/* ONE LARGE BOX - MATCHES ROADMAP CARDS */
 
 .bigger-picture-card {
   display: flex;
@@ -262,102 +266,126 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  text-align: left;
-}
+  padding: 28px 24px;
 
-.bigger-picture-label {
-  display: block;
-  color: #ffd700;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
   text-align: center;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
 }
 
+/* MAKE BOTH MAIN TITLES IDENTICAL */
+
+.bigger-picture-card .bigger-picture-label,
 .bigger-picture-card h2 {
-  color: #ffd700;
-  text-align: center;
+  display: block;
+  width: 100%;
+
+  color: #ffd700 !important;
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center !important;
+
+  margin: 0 0 15px;
 }
+
+/* GOLD DIVIDER */
 
 .bigger-picture-card > .gold-line {
-  margin: 12px auto 22px;
+  margin: 15px auto 25px;
 }
 
-.bigger-picture-card h3 {
+/* BEGINNING HEADING */
+
+.bigger-picture-card > h3 {
   color: #ffd700;
-  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center !important;
+  margin: 0 0 22px;
 }
 
-.bigger-picture-card p {
-  color: #eee;
+/* CENTER ALL STORY PARAGRAPHS */
+
+.bigger-picture-card > p {
+  width: 100%;
+  color: #ddd;
+  font-size: 16px;
   line-height: 1.7;
-  margin-bottom: 15px;
+  text-align: center !important;
+  margin: 0 0 24px;
 }
+
+/* FINAL MESSAGE - STILL INSIDE THE SAME BOX */
 
 .bigger-picture-ending {
-  margin-top: 15px;
-  padding-top: 20px;
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 22px;
   border-top: 1px solid rgba(255, 215, 0, 0.55);
-  text-align: center;
+  text-align: center !important;
+}
+
+.bigger-picture-ending h3 {
+  color: #ffd700;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center !important;
+  margin: 0 0 15px;
+}
+
+.bigger-picture-ending p {
+  color: #ddd;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center !important;
+  margin: 0 0 15px;
 }
 
 .bigger-picture-ending strong {
   display: block;
   color: #ffd700;
+  font-size: 14px;
+  text-align: center !important;
   margin-top: 18px;
 }
 
+/* MOBILE */
+
 @media (max-width: 768px) {
+
   .bigger-picture-section {
     padding: 30px 0;
   }
 
   .bigger-picture-card {
-    padding: 22px;
+    width: 100%;
+    padding: 22px 18px;
+    border-radius: 12px;
   }
 
-  .bigger-picture-card p {
+  .bigger-picture-card .bigger-picture-label,
+  .bigger-picture-card h2 {
+    font-size: 30px !important;
+    text-align: center !important;
+  }
+
+  .bigger-picture-card > h3,
+  .bigger-picture-ending h3 {
+    font-size: 19px;
+  }
+
+  .bigger-picture-card > p,
+  .bigger-picture-ending p {
     font-size: 15px;
+    line-height: 1.7;
+    text-align: center !important;
   }
+
 }
 
-/* BIGGER PICTURE - TITLE AND CENTERED TEXT FIX */
-
-.bigger-picture-card {
-  text-align: center;
-}
-
-/* Make both titles identical in appearance */
-.bigger-picture-card .bigger-picture-label,
-.bigger-picture-card h2 {
-  display: block;
-  color: #ffd700;
-  font-size: clamp(28px, 5vw, 36px);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: 0;
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-/* Center the story heading */
-.bigger-picture-card > h3 {
-  text-align: center;
-}
-
-/* Center every story paragraph */
-.bigger-picture-card > p {
-  text-align: center;
-}
-
-/* Keep the ending centered too */
-.bigger-picture-ending {
-  text-align: center;
-}
-
-.bigger-picture-ending h3,
-.bigger-picture-ending p,
-.bigger-picture-ending strong {
-  text-align: center;
-}
