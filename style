@@ -321,3 +321,43 @@
     font-size: 15px;
   }
 }
+
+/* BIGGER PICTURE - TITLE AND CENTERED TEXT FIX */
+
+.bigger-picture-card {
+  text-align: center;
+}
+
+/* Make both titles identical in appearance */
+.bigger-picture-card .bigger-picture-label,
+.bigger-picture-card h2 {
+  display: block;
+  color: #ffd700;
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Center the story heading */
+.bigger-picture-card > h3 {
+  text-align: center;
+}
+
+/* Center every story paragraph */
+.bigger-picture-card > p {
+  text-align: center;
+}
+
+/* Keep the ending centered too */
+.bigger-picture-ending {
+  text-align: center;
+}
+
+.bigger-picture-ending h3,
+.bigger-picture-ending p,
+.bigger-picture-ending strong {
+  text-align: center;
+}
