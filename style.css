@@ -1,5 +1,168 @@
-/* WALLET INFORMATION */
+/* =========================================
+   NEXUSWEB - STYLE.CSS
+   Wallet Connect + Trade Menu + Coin + Vision
+========================================= */
 
+/* HEADER COIN BUTTON */
+.nav-coin {
+  background: rgba(57, 255, 20, 0.14);
+  color: #55ff9a !important;
+  border: 1px solid #39ff14;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-weight: 800 !important;
+}
+
+.nav-coin:hover {
+  background: #39ff14;
+  color: #000 !important;
+}
+
+/* BUY & SOLSCAN BUTTONS */
+.buy-btn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #39ff14, #16a34a) !important;
+  color: #041208 !important;
+}
+
+.buy-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.explorer-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  background: #141414;
+  color: #ffd700;
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.explorer-btn:hover {
+  background: rgba(255, 215, 0, 0.14);
+  border-color: #ffd700;
+}
+
+/* TRADE NEXUS DROPDOWN */
+.trade-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trade-toggle {
+  min-width: 190px;
+}
+
+.trade-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 210px;
+  background: #111;
+  border: 1px solid #ffd700;
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trade-menu[hidden] {
+  display: none !important;
+}
+
+.trade-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #1b1b1b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: 0.18s ease;
+}
+
+.trade-menu a:hover {
+  background: #ffd700;
+  color: #000;
+}
+
+/* HERO ACTIONS & SOCIAL BUTTONS */
+.hero-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  background: #1a1a1a;
+  color: #ffd700;
+  border: 1px solid rgba(255, 215, 0, 0.65);
+}
+
+.social-btn:hover {
+  background: #ffd700;
+  color: #000;
+}
+
+/* VISION & ROADMAP SECTIONS */
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.vision-card {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vision-card h3 {
+  color: #ffd700;
+  font-size: 18px;
+  margin: 0;
+}
+
+.vision-video-placeholder video {
+  width: 100%;
+  border-radius: 9px;
+  background: #000;
+  display: block;
+}
+
+.roadmap-card ul {
+  text-align: left;
+  padding-left: 18px;
+  color: #ddd;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* WALLET INFORMATION */
 .wallet-connect-section {
   width: 100%;
   margin-top: 12px;
@@ -33,6 +196,10 @@
   background: #111;
   border: 1px solid #555;
   border-radius: 9px;
+}
+
+.wallet-picker[hidden] {
+  display: none !important;
 }
 
 .wallet-picker h3 {
@@ -71,6 +238,10 @@
   overflow-wrap: anywhere;
 }
 
+.wallet-info[hidden] {
+  display: none !important;
+}
+
 .wallet-status {
   min-height: 20px;
   text-align: center;
@@ -96,220 +267,10 @@
   cursor: pointer;
 }
 
-.wallet-action:hover {
-  border-color: #ffd700;
-}
-
-/* HIDDEN ELEMENTS */
-
-[hidden] {
+.wallet-action[hidden] {
   display: none !important;
 }
 
-/* BUY NEXUS COIN BUTTON */
-
-.buy-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 12px;
-  padding: 15px;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #ffdf00, #d6a900);
-  color: #080808;
-  border: none;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.7px;
-  text-align: center;
-  cursor: not-allowed;
-  opacity: 1;
-}
-
-/* SOLSCAN EXPLORER BUTTON */
-
-.explorer-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 12px;
-  padding: 15px;
-  background: linear-gradient(135deg, #ffdf00, #d6a900);
-  color: #080808;
-  border: none;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.7px;
-  text-decoration: none;
-  cursor: not-allowed;
-  opacity: 1;
-}
-
-.explorer-btn:disabled {
-  opacity: 1;
-  filter: none;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* NEXUS TRADE DROPDOWN */
-
-.trade-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.trade-toggle {
-  width: 100%;
-  min-width: 190px;
-  min-height: 48px;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #ffd700, #d6a900);
-  color: #000;
-  border: 1px solid #ffd700;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.trade-toggle span {
-  margin-left: 5px;
-}
-
-.trade-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 230px;
-  padding: 9px;
-  background: #111;
-  border: 1px solid #ffd700;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.7);
-  z-index: 2000;
-}
-
-.trade-menu[hidden] {
-  display: none;
-}
-
-.trade-menu a {
-  display: block;
-  padding: 13px;
-  margin: 4px 0;
-  background: #202020;
-  border: 1px solid #333;
-  border-radius: 7px;
-  color: white;
-  font-weight: 800;
-  text-align: center;
-  transition: .2s;
-  text-decoration: none;
-}
-
-.trade-menu a:hover {
-  background: #ffd700;
-  color: #000;
+.wallet-action:hover {
   border-color: #ffd700;
-}
-
-.trade-toggle:focus-visible,
-.trade-menu a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.hero-action-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-}
-
-.social-buttons {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  width: 100%;
-}
-
-.social-buttons .social-btn {
-  flex: 0 1 180px;
-  min-width: 0;
-  box-sizing: border-box;
-  text-align: center;
-  white-space: nowrap;
-}
-
-/* NEXUS WEB VISION SECTION FIX */
-
-.vision-section {
-  width: 100%;
-  text-align: center;
-}
-
-.vision-section h2,
-.vision-section .section-intro {
-  text-align: center;
-  width: 100%;
-}
-
-.vision-section .gold-line {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.vision-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  width: 100%;
-  justify-items: center;
-  align-items: stretch;
-}
-
-.vision-card {
-  width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.vision-card h3 {
-  text-align: center;
-}
-
-.vision-card p {
-  text-align: center;
-}
-
-.vision-video-placeholder,
-.vision-video-placeholder video {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.vision-video-placeholder video {
-  display: block;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
-  .vision-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .vision-card {
-    max-width: 500px;
-  }
 }
