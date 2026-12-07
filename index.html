@@ -768,12 +768,13 @@ footer a {
 
   <nav class="nav-links" id="nav-links">
     <a href="#home">Home</a>
+    <a href="#nexus-coin" class="nav-coin">$NWEB Coin</a>
+    <a href="#nexus-vision">Vision</a>
+    <a href="#nexus-roadmap">Roadmap</a>
     <a href="#services">Services</a>
     <a href="#portfolio">Portfolio</a>
-    <a href="#offers">Offers</a>
     <a href="#faq">FAQs</a>
     <a href="#contact" class="nav-pay">Pay & Book</a>
-
   </nav>
 </header>
 
@@ -790,7 +791,7 @@ footer a {
     Fast delivery, modern designs, and reliable support.
   </p>
 
-<section class="contract-section">
+<div id="nexus-coin" class="contract-section">
 
   <div class="contract-card">
 
@@ -826,15 +827,48 @@ footer a {
 
 <!-- BUY NEXUS COIN BUTTON -->
 
-<button type="button" class="copy-ca-btn buy-btn" disabled>
-  BUY $NWEB (LAUNCHING SOON)
+<button type="button" id="buyNwebBtn" class="copy-ca-btn buy-btn">
+  BUY $NWEB
 </button>
 
 <!-- VIEW ON SOLSCAN BUTTON -->
 
-<button type="button" class="explorer-btn" disabled>
-  ↗ SOLSCAN — COMING SOON
+<button type="button" id="solscanBtn" class="explorer-btn">
+  ↗ VIEW ON SOLSCAN
 </button>
+
+<!-- CONNECT WALLET -->
+<div class="wallet-connect-section">
+
+  <button type="button" id="connectWalletBtn" class="wallet-btn">
+    ◈ CONNECT WALLET
+  </button>
+
+  <div id="walletPicker" class="wallet-picker" hidden>
+    <h3>SELECT YOUR WALLET</h3>
+    <div id="walletList"></div>
+  </div>
+
+  <p id="walletStatus" class="wallet-status"
+     role="status" aria-live="polite">
+    Not connected
+  </p>
+
+  <div id="walletInfo" class="wallet-info" hidden>
+    <span id="walletAddress"></span>
+
+    <button type="button" id="copyWallet"
+      class="wallet-action" title="Copy address">
+      ⧉
+    </button>
+  </div>
+
+  <button type="button" id="disconnectWalletBtn"
+    class="wallet-action" hidden>
+    DISCONNECT WALLET
+  </button>
+
+</div>
 
 <div class="contract-footer">
   <span>NETWORK</span>
@@ -842,7 +876,7 @@ footer a {
 </div>
 
 </div>
-</section>
+</div>
 
 <style>
 
@@ -1081,113 +1115,143 @@ footer a {
 </style>
 
 <script>
-
 (function () {
+  /* =========================================================
+     LAUNCH DAY: Paste your live Solana Contract Address below!
+     All 6 TRADE NEXUS links, Solscan, and Copy CA will point
+     straight to your live $NWEB coin automatically.
+  ========================================================= */
+  const NEXUS_COIN_CA = "";
 
-  function setupContractCopy() {
+  function setupNexusCoinButtons() {
+    const copyBtn = document.getElementById("copyCAButton");
+    const addressEl = document.getElementById("myCA");
+    const statusEl = document.getElementById("caStatus");
+    const buyBtn = document.getElementById("buyNwebBtn");
+    const solscanBtn = document.getElementById("solscanBtn");
+    const tradeToggle = document.getElementById("tradeToggle");
+    const tradeMenu = document.getElementById("tradeMenu");
 
-    const button = document.getElementById("copyCAButton");
+    const ca = (NEXUS_COIN_CA || "").trim();
+    const hasLiveCA = ca.length > 20;
 
-    const addressElement = document.getElementById("myCA");
+    if (addressEl && hasLiveCA) {
+      addressEl.textContent = ca;
+    }
 
-    const status = document.getElementById("caStatus");
+    // Auto-wire all 6 TRADE NEXUS platforms straight to the $NWEB coin page when CA is set
+    if (tradeMenu && hasLiveCA) {
+      const enc = encodeURIComponent(ca);
+      const coinUrls = {
+        fomo: "https://fomo.family/token/" + enc,
+        axiom: "https://axiom.trade/t/" + enc,
+        photon: "https://photon-sol.tinyastro.io/en/lp/" + enc,
+        pumpfun: "https://pump.fun/coin/" + enc,
+        phantom: "https://phantom.com/tokens/solana/" + enc,
+        gempump: "https://www.gempump.io/en/token/" + enc
+      };
+      tradeMenu.querySelectorAll("a[data-platform]").forEach(function (link) {
+        const key = link.getAttribute("data-platform");
+        if (coinUrls[key]) {
+          link.href = coinUrls[key];
+        }
+      });
+    }
 
-    if (!button || !addressElement || !status) return;
+    // BUY $NWEB -> scrolls smoothly to TRADE NEXUS and opens the 6-platform dropdown
+    if (buyBtn && tradeToggle && tradeMenu) {
+      buyBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tradeMenu.hidden = false;
+        tradeToggle.setAttribute("aria-expanded", "true");
+        tradeToggle.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
 
-    // Prevent duplicate click handlers
+    // VIEW ON SOLSCAN -> always opens Solscan (direct token page when CA is live)
+    if (solscanBtn) {
+      solscanBtn.addEventListener("click", function () {
+        const url = hasLiveCA
+          ? "https://solscan.io/token/" + encodeURIComponent(ca)
+          : "https://solscan.io/";
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    }
 
-    if (button.dataset.copyReady === "true") return;
+    // COPY CONTRACT ADDRESS -> always copies the text in #myCA cleanly
+    if (copyBtn && addressEl && statusEl && copyBtn.dataset.copyReady !== "true") {
+      copyBtn.dataset.copyReady = "true";
+      copyBtn.addEventListener("click", async function () {
+        const address = addressEl.textContent.trim();
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(address);
+            copied = true;
+          }
+        } catch (e) {
+          copied = false;
+        }
+        if (!copied) {
+          const temp = document.createElement("textarea");
+          temp.value = address;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.top = "0";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+          temp.remove();
+        }
+        if (copied) {
+          copyBtn.textContent = "✓ ADDRESS COPIED!";
+          statusEl.textContent = "✓ Copied: " + address;
+          statusEl.style.color = "#55ff9a";
+          copyBtn.style.background = "#55d88a";
+          setTimeout(function () {
+            copyBtn.textContent = "▢ COPY CONTRACT ADDRESS";
+            copyBtn.style.background = "";
+          }, 3000);
+        } else {
+          statusEl.textContent = "Copy blocked by browser — select and copy above.";
+          statusEl.style.color = "#ff7777";
+        }
+      });
+    }
 
-    button.dataset.copyReady = "true";
-
-    button.addEventListener("click", function () {
-
-      const address = addressElement.textContent.trim();
-
-      // Create a temporary field to copy the address
-
-      const temp = document.createElement("textarea");
-
-      temp.value = address;
-
-      temp.setAttribute("readonly", "");
-
-      temp.style.position = "fixed";
-
-      temp.style.top = "0";
-
-      temp.style.left = "-9999px";
-
-      temp.style.opacity = "0";
-
-      document.body.appendChild(temp);
-
-      temp.focus();
-
-      temp.select();
-
-      temp.setSelectionRange(0, temp.value.length);
-
-      let successful = false;
-
-      try {
-
-        successful = document.execCommand("copy");
-
-      } catch (error) {
-
-        successful = false;
-
-      }
-
-      temp.remove();
-
-      if (successful) {
-
-        button.textContent = "✓ ADDRESS COPIED!";
-
-        status.textContent = "✓ SUCCESS! Solana contract address copied to clipboard.";
-
-        status.style.color = "#55ff9a";
-
-        button.style.background = "#55d88a";
-
-        setTimeout(function () {
-
-          button.textContent = "▢ COPY CONTRACT ADDRESS";
-
-          button.style.background = "";
-
-        }, 3000);
-
-      } else {
-
-        status.textContent = "Copy was blocked by your browser. Please select the address above and copy it manually.";
-
-        status.style.color = "#ff7777";
-
-        // Make manual copying easier
-
-        addressElement.focus?.();
-
-      }
-
-    });
-
+    // TRADE NEXUS dropdown toggle
+    if (tradeToggle && tradeMenu && tradeToggle.dataset.tradeReady !== "true") {
+      tradeToggle.dataset.tradeReady = "true";
+      tradeToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isOpen = !tradeMenu.hidden;
+        tradeMenu.hidden = isOpen;
+        tradeToggle.setAttribute("aria-expanded", String(!isOpen));
+      });
+      document.addEventListener("click", function (e) {
+        if (!tradeMenu.hidden && !tradeMenu.contains(e.target) && e.target !== tradeToggle && e.target !== buyBtn) {
+          tradeMenu.hidden = true;
+          tradeToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !tradeMenu.hidden) {
+          tradeMenu.hidden = true;
+          tradeToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
   }
 
   if (document.readyState === "loading") {
-
-    document.addEventListener("DOMContentLoaded", setupContractCopy);
-
+    document.addEventListener("DOMContentLoaded", setupNexusCoinButtons);
   } else {
-
-    setupContractCopy();
-
+    setupNexusCoinButtons();
   }
-
 })();
-
 </script>
 
  <div class="hero-buttons">
@@ -1198,12 +1262,12 @@ footer a {
   </button>
 
   <div class="trade-menu" id="tradeMenu" hidden>
-    <a href="https://fomo.family/" target="_blank" rel="noopener noreferrer">FOMO ↗</a>
-    <a href="https://axiom.trade/" target="_blank" rel="noopener noreferrer">AXIOM ↗</a>
-    <a href="https://photon-sol.tinyastro.io/" target="_blank" rel="noopener noreferrer">PHOTON ↗</a>
-    <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer">PUMP.FUN ↗</a>
-    <a href="https://phantom.com/" target="_blank" rel="noopener noreferrer">PHANTOM ↗</a>
-    <a href="https://www.gempump.io/en" target="_blank" rel="noopener noreferrer">GEMPUMP ↗</a>
+    <a data-platform="fomo" href="https://fomo.family/" target="_blank" rel="noopener noreferrer">FOMO ↗</a>
+    <a data-platform="axiom" href="https://axiom.trade/" target="_blank" rel="noopener noreferrer">AXIOM ↗</a>
+    <a data-platform="photon" href="https://photon-sol.tinyastro.io/" target="_blank" rel="noopener noreferrer">PHOTON ↗</a>
+    <a data-platform="pumpfun" href="https://pump.fun/" target="_blank" rel="noopener noreferrer">PUMP.FUN ↗</a>
+    <a data-platform="phantom" href="https://phantom.com/" target="_blank" rel="noopener noreferrer">PHANTOM ↗</a>
+    <a data-platform="gempump" href="https://www.gempump.io/en" target="_blank" rel="noopener noreferrer">GEMPUMP ↗</a>
   </div>
 </div>
 
@@ -1227,6 +1291,7 @@ footer a {
     </a>
   </div>
 
+</div>
 </div>
 
 </section>
