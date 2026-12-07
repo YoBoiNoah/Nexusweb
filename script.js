@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     isConnecting = true;
 
     const buttons = walletList.querySelectorAll("button");
-    buttons.forEach(button => { button.disabled = true; });
+    buttons.forEach(button => button.disabled = true);
 
     try {
       walletStatus.textContent = "Connecting to " + item.name + "...";
@@ -321,7 +321,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
         watchStandardWallet(item.wallet);
-      } else if (item.type === "injected") {
+      }
+
+      else if (item.type === "injected") {
         const provider = item.provider;
 
         const response = await provider.connect();
@@ -354,7 +356,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     } finally {
       isConnecting = false;
-      buttons.forEach(button => { button.disabled = false; });
+      buttons.forEach(button => button.disabled = false);
     }
   }
 
@@ -362,10 +364,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   connectButton.addEventListener("click", () => {
     refreshWallets();
 
-    walletPicker.hidden = !walletPicker.hidden;
-    if (!walletPicker.hidden) {
-      walletStatus.textContent = "Choose a wallet to connect.";
-    }
+    walletPicker.hidden = false;
+    walletStatus.textContent = "Choose a wallet to connect.";
   });
 
   // COPY FULL WALLET ADDRESS
@@ -459,5 +459,41 @@ document.addEventListener("DOMContentLoaded", async () => {
   // INITIALIZE
   clearWallet("Not connected.");
   refreshWallets();
+
+});
+
+// =========================================
+// NEXUS TRADE MENU
+// =========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("tradeToggle");
+    const menu = document.getElementById("tradeMenu");
+
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+        const isOpen = !menu.hidden;
+
+        menu.hidden = isOpen;
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".trade-dropdown")) {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // Close menu with Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
 
 });
