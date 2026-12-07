@@ -1121,7 +1121,7 @@ footer a {
      All 6 TRADE NEXUS links, Solscan, and Copy CA will point
      straight to your live $NWEB coin automatically.
   ========================================================= */
-  const NEXUS_COIN_CA = "YOUR_SOLANA_ADDRESS";
+  const NEXUS_COIN_CA = "3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump";
 
   function setupNexusCoinButtons() {
     const copyBtn = document.getElementById("copyCAButton");
@@ -1133,7 +1133,7 @@ footer a {
     const tradeMenu = document.getElementById("tradeMenu");
 
     const ca = (NEXUS_COIN_CA || "").trim();
-    const hasLiveCA = ca.length > 20 && ca !== "YOUR_SOLANA_ADDRESS";
+    const hasLiveCA = ca.length > 20 && ca !== "3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump";
 
     if (addressEl && hasLiveCA) {
       addressEl.textContent = ca;
@@ -1171,7 +1171,7 @@ footer a {
     // VIEW ON SOLSCAN -> always opens Solscan (direct token page when CA is live)
     if (solscanBtn) {
       solscanBtn.addEventListener("click", function () {
-        const url = "https://solscan.io/token/" + encodeURIComponent(ca || "YOUR_SOLANA_ADDRESS");
+        const url = "https://solscan.io/token/" + encodeURIComponent(ca || "3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump");
         window.open(url, "_blank", "noopener,noreferrer");
       });
     }
@@ -1260,12 +1260,12 @@ footer a {
   </button>
 
   <div class="trade-menu" id="tradeMenu" hidden>
-    <a data-platform="fomo" href="https://fomo.family/token/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">FOMO ↗</a>
-    <a data-platform="axiom" href="https://axiom.trade/t/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">AXIOM ↗</a>
-    <a data-platform="photon" href="https://photon-sol.tinyastro.io/en/lp/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">PHOTON ↗</a>
-    <a data-platform="pumpfun" href="https://pump.fun/coin/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">PUMP.FUN ↗</a>
-    <a data-platform="phantom" href="https://phantom.com/tokens/solana/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">PHANTOM ↗</a>
-    <a data-platform="gempump" href="https://www.gempump.io/en/token/YOUR_SOLANA_ADDRESS" target="_blank" rel="noopener noreferrer">GEMPUMP ↗</a>
+    <a data-platform="fomo" href="https://fomo.family/token/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">FOMO ↗</a>
+    <a data-platform="axiom" href="https://axiom.trade/t/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">AXIOM ↗</a>
+    <a data-platform="photon" href="https://photon-sol.tinyastro.io/en/lp/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">PHOTON ↗</a>
+    <a data-platform="pumpfun" href="https://pump.fun/coin/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">PUMP.FUN ↗</a>
+    <a data-platform="phantom" href="https://phantom.com/tokens/solana/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">PHANTOM ↗</a>
+    <a data-platform="gempump" href="https://www.gempump.io/en/token/3hSDTonSRrgfTWktuxM4me1VUag6UpWQdaxzvhejpump" target="_blank" rel="noopener noreferrer">GEMPUMP ↗</a>
   </div>
 </div>
 
