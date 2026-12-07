@@ -768,13 +768,12 @@ footer a {
 
   <nav class="nav-links" id="nav-links">
     <a href="#home">Home</a>
-    <a href="#nexus-coin" class="nav-coin">$NWEB Coin</a>
-    <a href="#nexus-vision">Vision</a>
-    <a href="#nexus-roadmap">Roadmap</a>
     <a href="#services">Services</a>
     <a href="#portfolio">Portfolio</a>
+    <a href="#offers">Offers</a>
     <a href="#faq">FAQs</a>
     <a href="#contact" class="nav-pay">Pay & Book</a>
+
   </nav>
 </header>
 
@@ -791,7 +790,7 @@ footer a {
     Fast delivery, modern designs, and reliable support.
   </p>
 
-<div id="nexus-coin" class="contract-section">
+<section class="contract-section">
 
   <div class="contract-card">
 
@@ -827,48 +826,15 @@ footer a {
 
 <!-- BUY NEXUS COIN BUTTON -->
 
-<button type="button" id="buyNwebBtn" class="copy-ca-btn buy-btn">
+<button type="button" class="copy-ca-btn buy-btn" disabled>
   BUY $NWEB (LAUNCHING SOON)
 </button>
 
 <!-- VIEW ON SOLSCAN BUTTON -->
 
-<button type="button" id="solscanBtn" class="explorer-btn">
-  ↗ VIEW ON SOLSCAN (COMING SOON)
+<button type="button" class="explorer-btn" disabled>
+  ↗ SOLSCAN — COMING SOON
 </button>
-
-<!-- CONNECT WALLET -->
-<div class="wallet-connect-section">
-
-  <button type="button" id="connectWalletBtn" class="wallet-btn">
-    ◈ CONNECT WALLET
-  </button>
-
-  <div id="walletPicker" class="wallet-picker" hidden>
-    <h3>SELECT YOUR WALLET</h3>
-    <div id="walletList"></div>
-  </div>
-
-  <p id="walletStatus" class="wallet-status"
-     role="status" aria-live="polite">
-    Not connected
-  </p>
-
-  <div id="walletInfo" class="wallet-info" hidden>
-    <span id="walletAddress"></span>
-
-    <button type="button" id="copyWallet"
-      class="wallet-action" title="Copy address">
-      ⧉
-    </button>
-  </div>
-
-  <button type="button" id="disconnectWalletBtn"
-    class="wallet-action" hidden>
-    DISCONNECT WALLET
-  </button>
-
-</div>
 
 <div class="contract-footer">
   <span>NETWORK</span>
@@ -876,7 +842,7 @@ footer a {
 </div>
 
 </div>
-</div>
+</section>
 
 <style>
 
@@ -1115,128 +1081,113 @@ footer a {
 </style>
 
 <script>
+
 (function () {
-  /* LAUNCH DAY: Paste your Solana Contract Address below and all buttons go live! */
-  const NEXUS_COIN_CA = "";
 
-  function setupNexusCoinButtons() {
-    const copyBtn = document.getElementById("copyCAButton");
-    const addressEl = document.getElementById("myCA");
-    const statusEl = document.getElementById("caStatus");
-    const buyBtn = document.getElementById("buyNwebBtn");
-    const solscanBtn = document.getElementById("solscanBtn");
-    const tradeToggle = document.getElementById("tradeToggle");
-    const tradeMenu = document.getElementById("tradeMenu");
+  function setupContractCopy() {
 
-    const hasLiveCA = NEXUS_COIN_CA && NEXUS_COIN_CA.trim().length > 20;
+    const button = document.getElementById("copyCAButton");
 
-    if (addressEl && hasLiveCA) {
-      addressEl.textContent = NEXUS_COIN_CA.trim();
-    }
+    const addressElement = document.getElementById("myCA");
 
-    if (buyBtn) {
-      if (hasLiveCA) {
-        buyBtn.textContent = "BUY $NWEB ON PUMP.FUN ↗";
+    const status = document.getElementById("caStatus");
+
+    if (!button || !addressElement || !status) return;
+
+    // Prevent duplicate click handlers
+
+    if (button.dataset.copyReady === "true") return;
+
+    button.dataset.copyReady = "true";
+
+    button.addEventListener("click", function () {
+
+      const address = addressElement.textContent.trim();
+
+      // Create a temporary field to copy the address
+
+      const temp = document.createElement("textarea");
+
+      temp.value = address;
+
+      temp.setAttribute("readonly", "");
+
+      temp.style.position = "fixed";
+
+      temp.style.top = "0";
+
+      temp.style.left = "-9999px";
+
+      temp.style.opacity = "0";
+
+      document.body.appendChild(temp);
+
+      temp.focus();
+
+      temp.select();
+
+      temp.setSelectionRange(0, temp.value.length);
+
+      let successful = false;
+
+      try {
+
+        successful = document.execCommand("copy");
+
+      } catch (error) {
+
+        successful = false;
+
       }
-      buyBtn.addEventListener("click", function () {
-        if (hasLiveCA) {
-          window.open("https://pump.fun/coin/" + encodeURIComponent(NEXUS_COIN_CA.trim()), "_blank", "noopener,noreferrer");
-        } else {
-          if (statusEl) {
-            statusEl.textContent = "$NWEB launches soon! Opening Telegram for the live CA drop...";
-            statusEl.style.color = "#ffd700";
-          }
-          window.open("https://t.me/Nexusweb52", "_blank", "noopener,noreferrer");
-        }
-      });
-    }
 
-    if (solscanBtn) {
-      if (hasLiveCA) {
-        solscanBtn.textContent = "↗ VIEW $NWEB ON SOLSCAN";
+      temp.remove();
+
+      if (successful) {
+
+        button.textContent = "✓ ADDRESS COPIED!";
+
+        status.textContent = "✓ SUCCESS! Solana contract address copied to clipboard.";
+
+        status.style.color = "#55ff9a";
+
+        button.style.background = "#55d88a";
+
+        setTimeout(function () {
+
+          button.textContent = "▢ COPY CONTRACT ADDRESS";
+
+          button.style.background = "";
+
+        }, 3000);
+
+      } else {
+
+        status.textContent = "Copy was blocked by your browser. Please select the address above and copy it manually.";
+
+        status.style.color = "#ff7777";
+
+        // Make manual copying easier
+
+        addressElement.focus?.();
+
       }
-      solscanBtn.addEventListener("click", function () {
-        if (hasLiveCA) {
-          window.open("https://solscan.io/token/" + encodeURIComponent(NEXUS_COIN_CA.trim()), "_blank", "noopener,noreferrer");
-        } else if (statusEl) {
-          statusEl.textContent = "Solscan link activates automatically once our Solana CA drops!";
-          statusEl.style.color = "#ffd700";
-        }
-      });
-    }
 
-    if (copyBtn && addressEl && statusEl && copyBtn.dataset.copyReady !== "true") {
-      copyBtn.dataset.copyReady = "true";
-      copyBtn.addEventListener("click", async function () {
-        if (!hasLiveCA) {
-          statusEl.textContent = "Contract address drops on launch day — join Telegram for the live alert!";
-          statusEl.style.color = "#ffd700";
-          return;
-        }
-        const address = addressEl.textContent.trim();
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(address);
-            copied = true;
-          }
-        } catch (e) { copied = false; }
-        if (!copied) {
-          const temp = document.createElement("textarea");
-          temp.value = address;
-          temp.setAttribute("readonly", "");
-          temp.style.position = "fixed";
-          temp.style.left = "-9999px";
-          document.body.appendChild(temp);
-          temp.select();
-          try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
-          temp.remove();
-        }
-        if (copied) {
-          copyBtn.textContent = "✓ ADDRESS COPIED!";
-          statusEl.textContent = "✓ Solana contract address copied to clipboard.";
-          statusEl.style.color = "#55ff9a";
-          copyBtn.style.background = "#55d88a";
-          setTimeout(function () {
-            copyBtn.textContent = "▢ COPY CONTRACT ADDRESS";
-            copyBtn.style.background = "";
-          }, 3000);
-        } else {
-          statusEl.textContent = "Please select the address above and copy it manually.";
-          statusEl.style.color = "#ff7777";
-        }
-      });
-    }
+    });
 
-    if (tradeToggle && tradeMenu && tradeToggle.dataset.tradeReady !== "true") {
-      tradeToggle.dataset.tradeReady = "true";
-      tradeToggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const isOpen = !tradeMenu.hidden;
-        tradeMenu.hidden = isOpen;
-        tradeToggle.setAttribute("aria-expanded", String(!isOpen));
-      });
-      document.addEventListener("click", function (e) {
-        if (!tradeMenu.hidden && !tradeMenu.contains(e.target) && e.target !== tradeToggle) {
-          tradeMenu.hidden = true;
-          tradeToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !tradeMenu.hidden) {
-          tradeMenu.hidden = true;
-          tradeToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupNexusCoinButtons);
+
+    document.addEventListener("DOMContentLoaded", setupContractCopy);
+
   } else {
-    setupNexusCoinButtons();
+
+    setupContractCopy();
+
   }
+
 })();
+
 </script>
 
  <div class="hero-buttons">
@@ -1276,7 +1227,6 @@ footer a {
     </a>
   </div>
 
-</div>
 </div>
 
 </section>
@@ -1540,7 +1490,7 @@ footer a {
  
 <div class="vision-video-placeholder">
   <video controls preload="metadata">
-    <source src="https://vwxsgyazfydcqehttfbo.supabase.co/storage/v1/object/public/nexus-videos/chapter2.MP4#t=2" type="video/mp4">
+    <source src="https://vwxsgyazfydcqehttfbo.supabase.co/storage/v1/object/public/nexus-video1/chapter2.mp4#t=2" type="video/mp4">
     Your browser does not support video playback.
   </video>
 </div>
