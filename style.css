@@ -389,3 +389,48 @@
 
 }
 
+/* =====================================
+   NEXUS WEB — CHAPTER 01-03 VIDEO FIX
+   ===================================== */
+
+.vision-card {
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.vision-video-placeholder {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  margin: 18px auto;
+}
+
+.vision-video-placeholder video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* MOBILE VIDEO SIZING */
+
+@media (max-width: 768px) {
+  .vision-video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 15px auto;
+  }
+
+  .vision-video-placeholder video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
